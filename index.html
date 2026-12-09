@@ -3,199 +3,1528 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AndesCore SST | Matriz de Peligros, Pausas Activas y Glosario TI</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>AndesCore Soluciones Digitales S.A.S. | Portal Corporativo SG-SST</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#090d16',
+              900: '#0f172a',
+              800: '#1e3a8a',
+              700: '#1d4ed8',
+            },
+            emeraldbrand: {
+              700: '#0f766e',
+              600: '#0d9488',
+              50: '#f0fdfa',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
 </head>
-<body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <div>
-        <span class="badge">SENA · Ficha 3458816 · ADSO</span>
-        <h1>AndesCore Soluciones Digitales S.A.S. — Portal SST</h1>
-        <p class="subtitle">Matriz IPER Interactiva · Pausas Activas · Temporizador 20-20-20 · Galería Antes/Después · Glosario SST</p>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-emeraldbrand-700 selection:text-white">
+
+  <!-- TOP INSTITUTIONAL BAR -->
+  <div class="bg-navy-900 text-slate-300 text-xs py-2 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span>SENA · Regional Tolima · Ficha <strong>3458816</strong> — Análisis y Desarrollo de Software</span>
       </div>
-      <div class="timer-pill" id="headerTimer">
-        <span>20-20-20:</span>
-        <strong id="miniTimerDisplay">20:00</strong>
+      <div class="flex items-center gap-4">
+        <span>Aprendiz: <strong class="text-white">Juan David Poveda</strong></span>
+        <span class="hidden sm:inline text-slate-600">|</span>
+        <span class="hidden sm:inline">Instructora: <strong class="text-white">Diana Constanza Perdomo</strong></span>
       </div>
+    </div>
+  </div>
+
+  <!-- MAIN HEADER & NAVIGATION -->
+  <header class="bg-white/95 backdrop-blur sticky top-0 z-40 border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3.5 gap-3">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navy-900 via-navy-800 to-emeraldbrand-700 flex items-center justify-center text-white font-extrabold text-lg shadow-sm shrink-0">
+            AC
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-navy-900 text-base sm:text-lg tracking-tight">AndesCore Soluciones Digitales S.A.S.</span>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emeraldbrand-50 text-emeraldbrand-700 border border-teal-200">
+                SG-SST
+              </span>
+            </div>
+            <p class="text-xs text-slate-500">Fábrica de Software & Servicios TI · Riesgo I · Operación Híbrida</p>
+          </div>
+        </div>
+
+        <!-- Quick Fatigue Reminder Pill -->
+        <div class="flex items-center justify-between md:justify-end gap-3 bg-slate-100 px-3.5 py-2 rounded-xl border border-slate-200">
+          <div class="flex items-center gap-2 text-xs">
+            <svg class="w-4 h-4 text-emeraldbrand-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span class="text-slate-600 font-medium">Pausa Visual 20-20-20:</span>
+            <span id="navTimerDisplay" class="font-mono font-bold text-navy-900 text-sm">20:00</span>
+          </div>
+          <button id="navTimerToggle" class="px-2.5 py-1 rounded-lg bg-navy-800 hover:bg-navy-900 text-white text-xs font-semibold transition cursor-pointer">
+            Iniciar
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav aria-label="Secciones del portal SG-SST" class="flex gap-1.5 overflow-x-auto pb-2.5 pt-1">
+        <button data-tab="inicio" class="nav-tab active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-navy-900 text-white shadow-sm">
+          1. Inicio / Perfil Corporativo
+        </button>
+        <button data-tab="actividad1" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:bg-slate-100 hover:text-navy-900">
+          2. Act. 1: Peligros e Impactos
+        </button>
+        <button data-tab="actividad2" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:bg-slate-100 hover:text-navy-900">
+          3. Act. 2: Glosario SST (30)
+        </button>
+        <button data-tab="actividad3" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:bg-slate-100 hover:text-navy-900">
+          4. Act. 3: Legislación SST (20)
+        </button>
+        <button data-tab="actividad45" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:bg-slate-100 hover:text-navy-900">
+          5. Act. 4 y 5: Caso 18 & Remotion
+        </button>
+      </nav>
     </div>
   </header>
 
-  <nav class="tabs-nav">
-    <div class="container tabs-list" role="tablist">
-      <button class="tab-btn active" data-tab="matriz" role="tab">1. Matriz de Peligros (IPER)</button>
-      <button class="tab-btn" data-tab="pausas" role="tab">2. Pausas Activas</button>
-      <button class="tab-btn" data-tab="fatiga" role="tab">3. Temporizador de Fatiga</button>
-      <button class="tab-btn" data-tab="galeria" role="tab">4. Galería Antes / Después (20)</button>
-      <button class="tab-btn" data-tab="glosario" role="tab">5. Glosario SST (30)</button>
-    </div>
-  </nav>
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
-  <main class="container main-content">
-    <!-- MÓDULO 1: MATRIZ DE PELIGROS -->
-    <section id="tab-matriz" class="tab-panel active">
-      <div class="panel-header">
-        <h2>Matriz de Peligros y Valoración de Riesgos (GTC 45)</h2>
-        <p>Filtra los peligros operativos de AndesCore Soluciones Digitales S.A.S. por nivel de riesgo, área o clasificación GTC 45.</p>
-      </div>
-
-      <div class="filters-grid">
-        <div class="filter-group">
-          <label for="filterRiesgo">Nivel de riesgo</label>
-          <select id="filterRiesgo">
-            <option value="ALL">Todos los niveles</option>
-            <option value="Crítico">Crítico</option>
-            <option value="Alto">Alto</option>
-            <option value="Medio">Medio</option>
-            <option value="Bajo">Bajo</option>
-          </select>
-        </div>
-        <div class="filter-group">
-          <label for="filterArea">Área operativa</label>
-          <select id="filterArea">
-            <option value="ALL">Todas las áreas</option>
-            <option value="Estaciones de desarrollo">Estaciones de desarrollo</option>
-            <option value="Sala de servidores y racks">Sala de servidores y racks</option>
-            <option value="Soporte técnico">Soporte técnico</option>
-            <option value="Teletrabajo">Teletrabajo</option>
-          </select>
-        </div>
-        <div class="filter-group">
-          <label for="filterClasificacion">Clasificación GTC 45</label>
-          <select id="filterClasificacion">
-            <option value="ALL">Todas las clasificaciones</option>
-            <option value="Biomecánico">Biomecánico</option>
-            <option value="Físico">Físico</option>
-            <option value="Psicosocial">Psicosocial</option>
-            <option value="Condiciones de seguridad">Condiciones de seguridad</option>
-            <option value="Químico">Químico</option>
-            <option value="Biológico">Biológico</option>
-            <option value="Fenómenos naturales">Fenómenos naturales</option>
-          </select>
-        </div>
-        <div class="filter-group filter-actions">
-          <button id="btnResetFilters" class="btn btn-secondary">Limpiar filtros</button>
-        </div>
-      </div>
-
-      <div class="stats-bar" id="matrizStats"></div>
-
-      <div class="table-responsive">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Área</th>
-              <th>Clasificación GTC 45</th>
-              <th>Peligro / Descripción</th>
-              <th>Efectos Posibles</th>
-              <th>Riesgo</th>
-              <th>Controles SST</th>
-            </tr>
-          </thead>
-          <tbody id="matrizBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- MÓDULO 2: PAUSAS ACTIVAS -->
-    <section id="tab-pausas" class="tab-panel">
-      <div class="panel-header">
-        <h2>Módulo de Pausas Activas Guiadas para Desarrolladores</h2>
-        <p>Rutinas breves (3 a 5 minutos) enfocadas en manos/muñecas, tronco/columna y descanso visual.</p>
-      </div>
-
-      <div class="routine-selector">
-        <button class="btn btn-primary routine-btn active" data-routine="manos">Manos y Muñecas</button>
-        <button class="btn btn-secondary routine-btn" data-routine="tronco">Tronco y Columna</button>
-        <button class="btn btn-secondary routine-btn" data-routine="vista">Descanso Visual</button>
-      </div>
-
-      <div class="routine-card" id="routineContainer"></div>
-    </section>
-
-    <!-- MÓDULO 3: TEMPORIZADOR DE FATIGA -->
-    <section id="tab-fatiga" class="tab-panel">
-      <div class="panel-header">
-        <h2>Temporizador de Fatiga y Regla 20-20-20</h2>
-        <p>Cada 20 minutos mirando pantalla, aparta la vista a un punto a 20 pies (~6 metros) durante al menos 20 segundos, y programa descansos activos.</p>
-      </div>
-
-      <div class="timer-grid">
-        <div class="timer-box">
-          <h3>Ciclo Visual 20-20-20</h3>
-          <div class="clock-display" id="timer20Display">20:00</div>
-          <p class="timer-status" id="timer20Status">Listo para iniciar ciclo de concentración visual.</p>
-          <div class="timer-controls">
-            <button class="btn btn-primary" id="btn20Start">Iniciar</button>
-            <button class="btn btn-secondary" id="btn20Pause">Pausar</button>
-            <button class="btn btn-secondary" id="btn20Reset">Reiniciar</button>
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN 1: INICIO / PERFIL CORPORATIVO ANDESCORE S.A.S.               -->
+    <!-- ===================================================================== -->
+    <section id="panel-inicio" class="tab-panel space-y-8">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-900 via-navy-800 to-emeraldbrand-700 text-white p-6 sm:p-10 shadow-lg">
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-teal-200">
+              <span>Empresa Base TI · Sector Desarrollo de Software y Servicios Tecnológicos</span>
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              AndesCore Soluciones Digitales S.A.S.
+            </h1>
+            <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+              Organización dedicada al desarrollo de software a la medida, mantenimiento de aplicaciones empresariales, integración en la nube y soporte técnico TI. En nuestra operación, el área de Tecnologías de la Información constituye el <strong class="text-white">núcleo productivo y estratégico</strong> del negocio.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button onclick="switchTab('actividad1')" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-bold text-xs sm:text-sm transition cursor-pointer shadow-sm">
+                Explorar Diagnóstico de Peligros
+              </button>
+              <button onclick="switchTab('actividad45')" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-semibold text-xs sm:text-sm transition cursor-pointer">
+                Ver Investigación Caso 18 & Remotion
+              </button>
+            </div>
           </div>
-        </div>
 
-        <div class="timer-box">
-          <h3>Pausa Activa Física (5 min)</h3>
-          <div class="clock-display" id="timerBreakDisplay">05:00</div>
-          <p class="timer-status" id="timerBreakStatus">Ideal tras 90–120 minutos de codificación o revisión.</p>
-          <div class="timer-controls">
-            <button class="btn btn-primary" id="btnBreakStart">Iniciar Pausa</button>
-            <button class="btn btn-secondary" id="btnBreakPause">Pausar</button>
-            <button class="btn btn-secondary" id="btnBreakReset">Reiniciar</button>
+          <!-- KPI Cards Grid -->
+          <div class="lg:col-span-5 grid grid-cols-2 gap-3.5">
+            <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-4">
+              <p class="text-xs text-teal-200 font-medium">Plantilla Total</p>
+              <p class="text-2xl sm:text-3xl font-extrabold mt-1">48</p>
+              <p class="text-[11px] text-slate-300 mt-1">Colaboradores activos</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-4">
+              <p class="text-xs text-teal-200 font-medium">Modalidad Híbrida</p>
+              <p class="text-2xl sm:text-3xl font-extrabold mt-1">60 / 40</p>
+              <p class="text-[11px] text-slate-300 mt-1">60% Presencial · 40% Teletrabajo</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-4">
+              <p class="text-xs text-teal-200 font-medium">Nivel de Riesgo</p>
+              <p class="text-2xl sm:text-3xl font-extrabold mt-1">Clase I</p>
+              <p class="text-[11px] text-slate-300 mt-1">Decreto 768 de 2022</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-4">
+              <p class="text-xs text-teal-200 font-medium">Res. 0312 de 2019</p>
+              <p class="text-2xl sm:text-3xl font-extrabold mt-1">21</p>
+              <p class="text-[11px] text-slate-300 mt-1">Estándares Mínimos exigidos</p>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="alert-banner" id="fatigueAlert" hidden></div>
-    </section>
+      <!-- Composición de la Plantilla y Supuestos Operativos -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Distribución del Talento Humano -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="text-lg font-bold text-navy-900">Distribución de la Plantilla (48 Trabajadores)</h2>
+              <p class="text-xs text-slate-500">Estructura organizacional por roles operativos y de soporte</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">100% Afiliados SGRL</span>
+          </div>
 
-    <!-- MÓDULO 4: GALERÍA INTERACTIVA ANTES / DESPUÉS (20 CASOS) -->
-    <section id="tab-galeria" class="tab-panel">
-      <div class="panel-header">
-        <h2>Galería Interactiva Antes / Después (Actividad 6 — 20 Registros)</h2>
-        <p>Explora los 20 escenarios de intervención en estaciones de desarrollo, sala de racks, soporte técnico y teletrabajo.</p>
-      </div>
+          <div class="space-y-3.5">
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span class="text-slate-700">Desarrolladores de Software y QA</span>
+                <span class="text-navy-800">30 colaboradores (62.5%)</span>
+              </div>
+              <div class="w-full bg-slate-100 rounded-full h-2.5">
+                <div class="bg-navy-800 h-2.5 rounded-full" style="width: 62.5%"></div>
+              </div>
+            </div>
 
-      <div class="filters-grid">
-        <div class="filter-group">
-          <label for="filterGalleryArea">Filtrar por área</label>
-          <select id="filterGalleryArea">
-            <option value="ALL">Todas las áreas</option>
-            <option value="Estaciones de desarrollo">Estaciones de desarrollo</option>
-            <option value="Sala de servidores y racks">Sala de servidores y racks</option>
-            <option value="Soporte técnico">Soporte técnico</option>
-            <option value="Teletrabajo">Teletrabajo</option>
-          </select>
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span class="text-slate-700">Ingenieros de Infraestructura y Soporte Técnico</span>
+                <span class="text-emeraldbrand-700">6 colaboradores (12.5%)</span>
+              </div>
+              <div class="w-full bg-slate-100 rounded-full h-2.5">
+                <div class="bg-emeraldbrand-700 h-2.5 rounded-full" style="width: 12.5%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span class="text-slate-700">Analistas de Producto y Gestión de Proyectos (PM)</span>
+                <span class="text-blue-600">6 colaboradores (12.5%)</span>
+              </div>
+              <div class="w-full bg-slate-100 rounded-full h-2.5">
+                <div class="bg-blue-600 h-2.5 rounded-full" style="width: 12.5%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span class="text-slate-700">Administración y Área Comercial</span>
+                <span class="text-slate-600">4 colaboradores (8.3%)</span>
+              </div>
+              <div class="w-full bg-slate-100 rounded-full h-2.5">
+                <div class="bg-slate-500 h-2.5 rounded-full" style="width: 8.3%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span class="text-slate-700">Coordinadores Operativos y SG-SST</span>
+                <span class="text-teal-600">2 colaboradores (4.2%)</span>
+              </div>
+              <div class="w-full bg-slate-100 rounded-full h-2.5">
+                <div class="bg-teal-500 h-2.5 rounded-full" style="width: 4.2%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resumen Ejecutivo de Cumplimiento Normativo -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <h2 class="text-lg font-bold text-navy-900 mb-1">Cumplimiento Normativo SG-SST</h2>
+            <p class="text-xs text-slate-500 mb-4">Clasificación legal aplicable a AndesCore S.A.S.</p>
+
+            <div class="space-y-3">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-bold text-navy-800 uppercase tracking-wider">Resolución 0312 de 2019</span>
+                  <span class="text-xs font-bold px-2 py-0.5 rounded bg-emeraldbrand-50 text-emeraldbrand-700">Arts. 9 y 10</span>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Al contar con <strong>48 trabajadores</strong> (rango de 11 a 50) y actividad económica en <strong>Riesgo I</strong>, la empresa debe implementar y evidenciar <strong>21 Estándares Mínimos</strong> del SG-SST.
+                </p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-bold text-navy-800 uppercase tracking-wider">Conformación COPASST</span>
+                  <span class="text-xs font-bold px-2 py-0.5 rounded bg-blue-50 text-navy-800">Res. 2013 de 1986</span>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Por ubicarse en el rango de <strong>10 a 49 trabajadores</strong>, el COPASST se integra por <strong>1 representante principal y 1 suplente por el empleador</strong> y <strong>1 principal y 1 suplente por los trabajadores</strong> (4 integrantes en total, periodo de 2 años).
+                </p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-bold text-navy-800 uppercase tracking-wider">Supuestos Operativos Base</span>
+                  <span class="text-xs font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-700">Contexto</span>
+                </div>
+                <ul class="text-xs text-slate-600 space-y-1 list-disc pl-4">
+                  <li>Sede urbana de clima cálido-moderado con riesgo sísmico regional y lluvias intensas ocasionales.</li>
+                  <li>Jornada base lunes a viernes con guardias/despliegues programados.</li>
+                  <li>Dotación de portátiles corporativos y periféricos en sede y teletrabajo.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="gallery-grid" id="galleryGrid"></div>
+      <!-- Áreas Operativas Interactivas -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="mb-5">
+          <h2 class="text-lg font-bold text-navy-900">Áreas Operativas de AndesCore S.A.S.</h2>
+          <p class="text-xs text-slate-500">Selecciona cada área para consultar su infraestructura, actividades críticas y enfoque preventivo</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-5" id="areaSelectorCards">
+          <button data-area="desarrollo" class="area-card active text-left p-4 rounded-xl border-2 border-navy-800 bg-blue-50/50 transition cursor-pointer">
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-navy-800 mb-1">Área 01</span>
+            <h3 class="font-bold text-sm text-navy-900">Estaciones de Desarrollo</h3>
+            <p class="text-xs text-slate-600 mt-1">Codificación, pruebas QA y colaboración ágil.</p>
+          </button>
+
+          <button data-area="servidores" class="area-card text-left p-4 rounded-xl border border-slate-200 hover:border-navy-700 bg-white transition cursor-pointer">
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-emeraldbrand-700 mb-1">Área 02</span>
+            <h3 class="font-bold text-sm text-navy-900">Sala de Servidores y Racks</h3>
+            <p class="text-xs text-slate-600 mt-1">Cuarto técnico climatizado, UPS y switches.</p>
+          </button>
+
+          <button data-area="soporte" class="area-card text-left p-4 rounded-xl border border-slate-200 hover:border-navy-700 bg-white transition cursor-pointer">
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-amber-700 mb-1">Área 03</span>
+            <h3 class="font-bold text-sm text-navy-900">Soporte Técnico (Mesa de Ayuda)</h3>
+            <p class="text-xs text-slate-600 mt-1">Gestión de incidentes, diagnóstico y tickets.</p>
+          </button>
+
+          <button data-area="teletrabajo" class="area-card text-left p-4 rounded-xl border border-slate-200 hover:border-navy-700 bg-white transition cursor-pointer">
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-teal-700 mb-1">Área 04</span>
+            <h3 class="font-bold text-sm text-navy-900">Teletrabajo (40% Plantilla)</h3>
+            <p class="text-xs text-slate-600 mt-1">Puestos remotos domésticos con TIC.</p>
+          </button>
+        </div>
+
+        <div id="areaDetailBox" class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+          <!-- Rendered dynamically via JS -->
+        </div>
+      </div>
     </section>
 
-    <!-- MÓDULO 5: BUSCADOR EN VIVO DEL GLOSARIO (30 TÉRMINOS) -->
-    <section id="tab-glosario" class="tab-panel">
-      <div class="panel-header">
-        <h2>Buscador en Vivo del Glosario SST (30 Términos — Actividad 2)</h2>
-        <p>Busca por palabra clave, categoría o situación en AndesCore Soluciones Digitales S.A.S.</p>
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN 2: ACTIVIDAD 1 — DIAGNÓSTICO DE PELIGROS E IMPACTOS           -->
+    <!-- ===================================================================== -->
+    <section id="panel-actividad1" class="tab-panel hidden space-y-8">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-emeraldbrand-50 text-emeraldbrand-700 border border-teal-200 mb-1.5">
+              Actividad 1 · RAP 01
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900">Diagnóstico Reflexivo de Peligros e Impactos Ambientales</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              Identificación de los 7 grupos de peligros laborales (GTC 45), impactos ambientales de TI y aporte preventivo del software.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="hazardFilterPills">
+            <button data-hazard="ALL" class="hazard-pill active px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy-900 text-white cursor-pointer">Todos (7)</button>
+            <button data-hazard="Biológicos" class="hazard-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Biológicos</button>
+            <button data-hazard="Físicos" class="hazard-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Físicos</button>
+            <button data-hazard="Químicos" class="hazard-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Químicos</button>
+            <button data-hazard="Psicosociales" class="hazard-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Psicosociales</button>
+            <button data-hazard="Biomecánicos" class="hazard-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Biomecánicos</button>
+            <button data-hazard="Condiciones de seguridad" class="hazard-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Seguridad</button>
+            <button data-hazard="Fenómenos naturales" class="hazard-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Naturales</button>
+          </div>
+        </div>
+
+        <div id="hazardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Rendered dynamically via JS -->
+        </div>
       </div>
 
-      <div class="search-box-row">
-        <input type="search" id="glossarySearch" class="search-input" placeholder="Ej.: ergonómico, LOTO, túnel carpiano, COPASST, psicosocial..." />
-        <select id="glossaryCategory" class="search-select">
-          <option value="ALL">Todas las categorías</option>
-        </select>
-      </div>
+      <!-- Impactos Ambientales & Aporte del Software -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Impactos Ambientales -->
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emeraldbrand-700">Gestión Ambiental TI</span>
+            <h3 class="text-lg font-bold text-navy-900">Impactos Ambientales de la Operación</h3>
+          </div>
 
-      <div class="stats-bar" id="glossaryCount"></div>
-      <div class="glossary-grid" id="glossaryGrid"></div>
+          <div class="space-y-3">
+            <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+              <h4 class="font-bold text-sm text-amber-900 flex items-center gap-2">
+                <span>1. Consumo Energético Continuo</span>
+              </h4>
+              <p class="text-xs text-slate-700 mt-1 leading-relaxed">
+                La operación diaria de estaciones de desarrollo, monitores y redes, junto con el funcionamiento ininterrumpido (24/7) de servidores y sistemas UPS, genera una demanda constante de electricidad, intensificada por compilaciones pesadas, entornos de prueba y falta de políticas de suspensión automática.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200">
+              <h4 class="font-bold text-sm text-teal-950 flex items-center gap-2">
+                <span>2. Residuos de Aparatos Eléctricos y Electrónicos (RAEE)</span>
+              </h4>
+              <p class="text-xs text-slate-700 mt-1 leading-relaxed">
+                La renovación periódica de portátiles, pantallas, periféricos, discos de almacenamiento, baterías de UPS y equipos de red produce RAEE con metales pesados y sustancias peligrosas que requieren almacenamiento temporal seguro y entrega certificada a gestores ambientales licenciados (Ley 1672 de 2013).
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-200">
+              <h4 class="font-bold text-sm text-navy-900 flex items-center gap-2">
+                <span>3. Climatización de Sala Técnica y Oficinas</span>
+              </h4>
+              <p class="text-xs text-slate-700 mt-1 leading-relaxed">
+                Mantener la sala de servidores en rangos térmicos seguros (~18 °C) requiere aire acondicionado continuo, aumentando la huella de carbono indirecta y exigiendo mantenimiento preventivo para prevenir fugas de gases refrigerantes.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aporte del Software en SST -->
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-navy-800">Innovación Preventiva</span>
+            <h3 class="text-lg font-bold text-navy-900">4 Frentes del Software en Prevención de ATEL</h3>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-navy-900 text-white font-bold text-xs mb-2">01</span>
+              <h4 class="font-bold text-sm text-navy-900">Gestión Digital e Inspección</h4>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                Aplicativos para reporte inmediato de actos/condiciones inseguras, listas de chequeo de racks y trazabilidad de planes de acción.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-emeraldbrand-700 text-white font-bold text-xs mb-2">02</span>
+              <h4 class="font-bold text-sm text-navy-900">Carga Laboral y Ergonomía</h4>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                Alertas inteligentes de pausas activas, control de horas frente a pantalla (regla 20-20-20) y tableros para detectar sobrecarga en sprints.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-navy-800 text-white font-bold text-xs mb-2">03</span>
+              <h4 class="font-bold text-sm text-navy-900">Observabilidad y CI/CD</h4>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                Monitoreo remoto de temperatura y energía en racks más despliegues automatizados que reducen intervenciones manuales de emergencia.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-teal-600 text-white font-bold text-xs mb-2">04</span>
+              <h4 class="font-bold text-sm text-navy-900">Capacitación y Simulación</h4>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                Módulos interactivos de inducción, entrenamiento en protocolos LOTO/ergonomía y simulacros virtuales para personal presencial y remoto.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN 3: ACTIVIDAD 2 — GLOSARIO INTERACTIVO SST (30 TÉRMINOS)       -->
+    <!-- ===================================================================== -->
+    <section id="panel-actividad2" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-emeraldbrand-50 text-emeraldbrand-700 border border-teal-200 mb-1.5">
+              Actividad 2 · RAP 01 · Base JSON Estructurada
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900">Glosario Técnico SST Orientado al Desarrollo de Software (30 Términos)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              Consulta definiciones normativas, situaciones reales observables en AndesCore S.A.S. y controles preventivos.
+            </p>
+          </div>
+          <div id="glossaryCounterBadge" class="px-3.5 py-2 rounded-xl bg-navy-900 text-white text-xs font-bold self-start md:self-center">
+            Mostrando 30 de 30 términos
+          </div>
+        </div>
+
+        <!-- Search and Category Filter -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 mb-6">
+          <div class="md:col-span-7 relative">
+            <input
+              type="search"
+              id="glossarySearchInput"
+              placeholder="Buscar término, definición, ejemplo en AndesCore o control SST (ej. LOTO, túnel carpiano, COPASST)..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800 focus:border-navy-800"
+            />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 105 11a6 6 0 0012 0z" />
+            </svg>
+          </div>
+
+          <div class="md:col-span-4">
+            <select id="glossaryCategorySelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy-800">
+              <option value="ALL">Todas las categorías temáticas (14)</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-1">
+            <button id="glossaryResetBtn" class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer">
+              Limpiar
+            </button>
+          </div>
+        </div>
+
+        <!-- Glossary Cards Grid -->
+        <div id="glossaryCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Rendered dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN 4: ACTIVIDAD 3 — TALLER DE LEGISLACIÓN BÁSICA SST (20 PUNTOS) -->
+    <!-- ===================================================================== -->
+    <section id="panel-actividad3" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-navy-800 border border-blue-200 mb-1.5">
+              Actividad 3 · RAP 01 y RAP 02
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900">Taller de Legislación Básica de Seguridad y Salud en el Trabajo (20 Puntos)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              Normatividad colombiana vigente aplicada a AndesCore Soluciones Digitales S.A.S. y al ejercicio profesional del desarrollador de software.
+            </p>
+          </div>
+          <div class="flex gap-2">
+            <button id="expandAllLawBtn" class="px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-900 text-white text-xs font-semibold transition cursor-pointer">
+              Expandir todos
+            </button>
+            <button id="collapseAllLawBtn" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer">
+              Contraer todos
+            </button>
+          </div>
+        </div>
+
+        <!-- Search Bar for Legislation -->
+        <div class="mb-6 relative">
+          <input
+            type="search"
+            id="lawSearchInput"
+            placeholder="Filtrar preguntas del taller por norma o tema (ej. Ley 100, Resolución 0312, 3461, COPASST, teletrabajo, 1401)..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800"
+          />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 105 11a6 6 0 0012 0z" />
+          </svg>
+        </div>
+
+        <div id="lawAccordionList" class="space-y-3">
+          <!-- Rendered dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN 5: ACTIVIDAD 4 Y 5 — CASO 18 & GUION REMOTION                 -->
+    <!-- ===================================================================== -->
+    <section id="panel-actividad45" class="tab-panel hidden space-y-8">
+      <!-- Header & General Event Data -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-50 text-red-800 border border-red-200 mb-1.5">
+              Actividad 4 y 5 · Resolución 1401 de 2007
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900">
+              Investigación de Accidente Laboral: Caso 18 — Ventilador Industrial de Rack Activo
+            </h2>
+          </div>
+          <span class="px-3 py-1.5 rounded-xl bg-emeraldbrand-50 text-emeraldbrand-700 border border-teal-200 text-xs font-bold">
+            Investigado en Día 6 (Plazo legal: ≤ 15 días)
+          </span>
+        </div>
+
+        <!-- Datos Generales del Evento -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-5">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="text-[11px] font-bold uppercase text-slate-500">Fecha y Hora del Evento</p>
+            <p class="text-sm font-bold text-navy-900 mt-0.5">18 nov 2026 · 10:25 a. m.</p>
+            <p class="text-xs text-slate-600">Investigación: 24 nov 2026</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="text-[11px] font-bold uppercase text-slate-500">Área y Cargo Afectado</p>
+            <p class="text-sm font-bold text-navy-900 mt-0.5">Sala de Servidores y Racks</p>
+            <p class="text-xs text-slate-600">Técnico de Soporte e Infraestructura TI</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-red-50/70 border border-red-200">
+            <p class="text-[11px] font-bold uppercase text-red-700">Tipo de Lesión</p>
+            <p class="text-sm font-bold text-red-900 mt-0.5">Laceración Profunda</p>
+            <p class="text-xs text-red-800">Punta del dedo medio (mano derecha)</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="text-[11px] font-bold uppercase text-slate-500">Equipo Investigador</p>
+            <p class="text-sm font-bold text-navy-900 mt-0.5">Res. 1401 de 2007 (Art. 7)</p>
+            <p class="text-xs text-slate-600">Jefe Infraestructura, COPASST y SG-SST</p>
+          </div>
+        </div>
+
+        <!-- Relato de los Hechos -->
+        <div class="p-4 rounded-xl bg-slate-50 border-l-4 border-navy-800">
+          <h3 class="text-sm font-bold text-navy-900 mb-1">Relato Objetivo de los Hechos</h3>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Mientras revisaba un ruido inusual en el sistema de enfriamiento de un servidor en la sala de racks de <strong>AndesCore Soluciones Digitales S.A.S.</strong>, el técnico abrió el compartimento sin apagar la unidad ni aplicar bloqueo y etiquetado eléctrico (<strong>LOTO</strong>). Al acercar los dedos cerca del módulo de ventiladores de alta velocidad, que carecía de rejilla protectora, las aspas en movimiento golpearon la punta de su dedo medio derecho ocasionándole una laceración profunda. De inmediato se detuvo la maniobra, se brindaron primeros auxilios y se remitió a atención médica por la ARL.
+          </p>
+        </div>
+      </div>
+
+      <!-- Causas Inmediatas vs Causas Básicas -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-red-200 p-6 shadow-sm">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="w-3 h-3 rounded-full bg-red-600"></span>
+            <h3 class="text-lg font-bold text-red-950">Causas Inmediatas (Visibles en el evento)</h3>
+          </div>
+          <div class="space-y-3">
+            <div class="p-4 rounded-xl bg-red-50/60 border border-red-100">
+              <span class="text-xs font-bold uppercase tracking-wider text-red-800">Actos Subestándar</span>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1">
+                Intervenir y revisar manualmente un servidor energizado sin apagar la unidad ni aplicar bloqueo/etiquetado (LOTO), acercando los dedos a ventiladores activos.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-red-50/60 border border-red-100">
+              <span class="text-xs font-bold uppercase tracking-wider text-red-800">Condiciones Subestándar</span>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1">
+                Módulo de ventiladores industriales de alta velocidad operando sin rejilla protectora y sin señalización de advertencia de partes móviles.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-blue-200 p-6 shadow-sm">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="w-3 h-3 rounded-full bg-navy-800"></span>
+            <h3 class="text-lg font-bold text-navy-900">Causas Básicas (Origen raíz del problema)</h3>
+          </div>
+          <div class="space-y-3">
+            <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-100">
+              <span class="text-xs font-bold uppercase tracking-wider text-navy-800">Factores Personales</span>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1">
+                Baja percepción del riesgo mecánico al realizar una revisión rápida ("atajo operativo") y falta de refuerzo práctico en protocolos LOTO en racks.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-100">
+              <span class="text-xs font-bold uppercase tracking-wider text-navy-800">Factores del Trabajo</span>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1">
+                Ausencia de un procedimiento operativo estándar obligatorio de bloqueo antes de intervenir racks y falta de inspección previa de guardas/rejillas.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Diagrama Interactivo de los 5 Porqués -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+          <div>
+            <h3 class="text-lg font-bold text-navy-900">Análisis Interactivo de los "5 Porqués"</h3>
+            <p class="text-xs text-slate-500">Haz clic en cada nivel o avanza paso a paso hasta descubrir la causa raíz del accidente</p>
+          </div>
+          <div class="flex gap-2">
+            <button id="whyPrevBtn" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">Anterior</button>
+            <button id="whyNextBtn" class="px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-900 text-white text-xs font-semibold cursor-pointer">Siguiente Porqué</button>
+            <button id="whyAllBtn" class="px-3 py-1.5 rounded-lg bg-emeraldbrand-700 hover:bg-teal-800 text-white text-xs font-semibold cursor-pointer">Ver los 5</button>
+          </div>
+        </div>
+
+        <div id="fiveWhysContainer" class="space-y-3">
+          <!-- Rendered dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Plan de Acción: Jerarquía de Controles -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="mb-4">
+          <h3 class="text-lg font-bold text-navy-900">Plan de Acción Correctivo y Preventivo (Jerarquía de Controles)</h3>
+          <p class="text-xs text-slate-500">Medidas ordenadas de mayor a menor efectividad según GTC 45 y SG-SST</p>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-navy-900 text-white">
+                <th class="py-3 px-4 font-semibold">Nivel Jerarquía</th>
+                <th class="py-3 px-4 font-semibold">Medida Correctiva / Preventiva</th>
+                <th class="py-3 px-4 font-semibold">Responsable</th>
+                <th class="py-3 px-4 font-semibold">Fecha Límite</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-emeraldbrand-700">1. Eliminación</td>
+                <td class="py-3 px-4 text-slate-700">Eliminar revisiones manuales en caliente; usar monitoreo remoto y sensores de temperatura/velocidad (IPMI).</td>
+                <td class="py-3 px-4 font-medium text-slate-800">Líder de Infraestructura</td>
+                <td class="py-3 px-4 text-slate-600 whitespace-nowrap">30/11/2026</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-teal-700">2. Sustitución</td>
+                <td class="py-3 px-4 text-slate-700">Cambiar módulos de ventilación deteriorados por unidades modulares encapsuladas con carcasa cerrada.</td>
+                <td class="py-3 px-4 font-medium text-slate-800">Compras y TI</td>
+                <td class="py-3 px-4 text-slate-600 whitespace-nowrap">15/12/2026</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-navy-800">3. Ingeniería</td>
+                <td class="py-3 px-4 text-slate-700">Instalar y asegurar rejillas protectoras metálicas en el 100% de los ventiladores de los racks.</td>
+                <td class="py-3 px-4 font-medium text-slate-800">Líder de Infraestructura</td>
+                <td class="py-3 px-4 text-slate-600 whitespace-nowrap">02/12/2026</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-blue-700">4. Administrativo</td>
+                <td class="py-3 px-4 text-slate-700">Implementar procedimiento obligatorio de LOTO, señalizar peligro mecánico, capacitar al personal e inspeccionar guardas mensualmente.</td>
+                <td class="py-3 px-4 font-medium text-slate-800">Responsable SG-SST y COPASST</td>
+                <td class="py-3 px-4 text-slate-600 whitespace-nowrap">10/12/2026</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-slate-700">5. EPP</td>
+                <td class="py-3 px-4 text-slate-700">Suministrar gafas de seguridad y guantes adecuados para mantenimiento con equipo desenergizado y bloqueado bajo LOTO.</td>
+                <td class="py-3 px-4 font-medium text-slate-800">Responsable SG-SST</td>
+                <td class="py-3 px-4 text-slate-600 whitespace-nowrap">05/12/2026</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Reproductor / Simulador Interactivo del Guion en Remotion (Actividad 5) -->
+      <div class="bg-navy-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-bold mb-2">
+              Actividad 5 · Simulador de Composición Remotion (1920x1080 · 30 fps · 65 s)
+            </span>
+            <h3 class="text-xl sm:text-2xl font-extrabold">Guion Interactivo de Video Educativo en Remotion</h3>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+              Previsualiza las 5 escenas programáticas, sus frames exactos (`0` a `1950`) y su narración en voz en off.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="remotionPlayBtn" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-bold text-xs sm:text-sm transition cursor-pointer">
+              ▶ Reproducir Guion
+            </button>
+            <button id="remotionStopBtn" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm transition cursor-pointer">
+              Detener
+            </button>
+          </div>
+        </div>
+
+        <!-- Scene Selector Pills -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-5" id="remotionSceneTabs">
+          <button data-scene="0" class="remotion-scene-btn active p-2.5 rounded-xl bg-navy-800 border border-blue-400 text-left transition cursor-pointer">
+            <div class="text-[11px] font-bold text-teal-300">Escena 1 · 0:00-0:12</div>
+            <div class="text-xs font-semibold truncate">Apertura y Res. 1401</div>
+          </button>
+          <button data-scene="1" class="remotion-scene-btn p-2.5 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-left transition cursor-pointer">
+            <div class="text-[11px] font-bold text-slate-400">Escena 2 · 0:12-0:24</div>
+            <div class="text-xs font-semibold truncate">Relato y Lesión</div>
+          </button>
+          <button data-scene="2" class="remotion-scene-btn p-2.5 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-left transition cursor-pointer">
+            <div class="text-[11px] font-bold text-slate-400">Escena 3 · 0:24-0:42</div>
+            <div class="text-xs font-semibold truncate">Inmediatas vs Básicas</div>
+          </button>
+          <button data-scene="3" class="remotion-scene-btn p-2.5 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-left transition cursor-pointer">
+            <div class="text-[11px] font-bold text-slate-400">Escena 4 · 0:42-0:54</div>
+            <div class="text-xs font-semibold truncate">5 Porqués (Causa Raíz)</div>
+          </button>
+          <button data-scene="4" class="remotion-scene-btn p-2.5 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-left transition cursor-pointer">
+            <div class="text-[11px] font-bold text-slate-400">Escena 5 · 0:54-1:05</div>
+            <div class="text-xs font-semibold truncate">Jerarquía y Cierre</div>
+          </button>
+        </div>
+
+        <!-- Simulated 16:9 Canvas Viewport -->
+        <div id="remotionViewport" class="rounded-2xl bg-slate-950 border border-slate-700 p-6 sm:p-8 min-h-[270px] flex flex-col justify-between transition-all">
+          <!-- Rendered dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <footer class="footer">
-    <div class="container">
-      <p>Aprendiz: Juan David Poveda · Ficha 3458816 Análisis y Desarrollo de Software · Instructora: Diana Constanza Perdomo · SENA Ibagué - Tolima (2026)</p>
+  <!-- INSTITUTIONAL FOOTER -->
+  <footer class="bg-navy-900 text-slate-300 border-t border-slate-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+          <p class="text-white font-bold text-sm">AndesCore Soluciones Digitales S.A.S. — Sistema de Gestión de la Seguridad y Salud en el Trabajo (SG-SST)</p>
+          <p class="text-xs text-slate-400 mt-1">
+            Proyecto formativo integrador (Actividades 1, 2, 3, 4 y 5) · Desarrollo de Software y Prevención de Riesgos Laborales
+          </p>
+        </div>
+        <div class="text-xs text-slate-300 md:text-right space-y-0.5">
+          <p><strong>Aprendiz:</strong> Juan David Poveda · <strong>Ficha:</strong> 3458816 (Análisis y Desarrollo de Software)</p>
+          <p><strong>Instructora:</strong> Diana Constanza Perdomo · <strong>SENA Ibagué - Tolima, 2026</strong></p>
+        </div>
+      </div>
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC & STRUCTURED DATA                                   -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. TAB NAVIGATION LOGIC
+    const navTabs = document.querySelectorAll('.nav-tab');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    function switchTab(tabId) {
+      navTabs.forEach((btn) => {
+        const isTarget = btn.dataset.tab === tabId;
+        btn.classList.toggle('active', isTarget);
+        if (isTarget) {
+          btn.classList.add('bg-navy-900', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-600', 'hover:bg-slate-100', 'hover:text-navy-900');
+        } else {
+          btn.classList.remove('bg-navy-900', 'text-white', 'shadow-sm');
+          btn.classList.add('text-slate-600', 'hover:bg-slate-100', 'hover:text-navy-900');
+        }
+      });
+
+      tabPanels.forEach((panel) => {
+        panel.classList.toggle('hidden', panel.id !== `panel-${tabId}`);
+      });
+    }
+
+    navTabs.forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // 2. HEADER 20-20-20 QUICK TIMER
+    let navSeconds = 20 * 60;
+    let navInterval = null;
+    const navTimerDisplay = document.getElementById('navTimerDisplay');
+    const navTimerToggle = document.getElementById('navTimerToggle');
+
+    function updateNavTimerText() {
+      const m = String(Math.floor(navSeconds / 60)).padStart(2, '0');
+      const s = String(navSeconds % 60).padStart(2, '0');
+      navTimerDisplay.textContent = `${m}:${s}`;
+    }
+
+    navTimerToggle.addEventListener('click', () => {
+      if (navInterval) {
+        clearInterval(navInterval);
+        navInterval = null;
+        navTimerToggle.textContent = 'Reanudar';
+      } else {
+        navTimerToggle.textContent = 'Pausar';
+        navInterval = setInterval(() => {
+          navSeconds--;
+          if (navSeconds <= 0) {
+            clearInterval(navInterval);
+            navInterval = null;
+            navSeconds = 20 * 60;
+            navTimerToggle.textContent = 'Iniciar';
+            navTimerDisplay.textContent = '¡Mira 20s!';
+            setTimeout(updateNavTimerText, 4000);
+          } else {
+            updateNavTimerText();
+          }
+        }, 1000);
+      }
+    });
+
+    // 3. OPERATIONAL AREAS INTERACTIVE DETAIL (SECTION 1)
+    const AREAS_INFO = {
+      desarrollo: {
+        title: "Estaciones de Desarrollo y QA (30 colaboradores)",
+        equipamiento: "Escritorios ergonómicos compartidos o asignados, monitores externos, computadores portátiles corporativos, teclados/ratones externos y zonas de colaboración ágil.",
+        peligrosClave: "Postura sedente prolongada, movimientos repetitivos (STC), fatiga visual por pantallas (SVI), alta demanda cognitiva en sprints y cableado suelto.",
+        controles: "Sillas regulables, regla visual 20-20-20, pausas activas cada 2 horas, iluminación entre 300–500 lux y canalización de cables bajo escritorio."
+      },
+      servidores: {
+        title: "Sala de Servidores y Comunicaciones / Racks",
+        equipamiento: "Cuarto técnico climatizado (~18 °C) de acceso restringido con servidores locales, switches, patch panels, bancos de baterías UPS y cableado estructurado.",
+        peligrosClave: "Ruido continuo (>80 dB), choque térmico, contacto con partes energizadas, aspas de ventilación de alta velocidad sin guarda y caída de hardware en sismos.",
+        controles: "Procedimiento obligatorio LOTO, rejillas protectoras en ventiladores, anclaje antisísmico de racks, extintores de agente limpio y acceso restringido."
+      },
+      soporte: {
+        title: "Soporte Técnico — Mesa de Ayuda (6 colaboradores)",
+        equipamiento: "Estaciones de atención multipantalla, diademas telefónicas, banco de diagnóstico de hardware y herramientas de gestión de tickets.",
+        peligrosClave: "Presión por acuerdos de nivel de servicio (SLA), turnos de guardia 24/7, manipulación de periféricos compartidos y uso de limpiadores dieléctricos.",
+        controles: "Rotación equitativa de guardias, protocolo de desinfección de equipos, fichas de datos de seguridad y pausas de recuperación."
+      },
+      teletrabajo: {
+        title: "Teletrabajo / Trabajo Remoto (40% de la plantilla)",
+        equipamiento: "Espacios domésticos equipados con portátil corporativo, base elevadora, teclado y mouse externos conectados mediante plataformas TIC.",
+        peligrosClave: "Mobiliario doméstico improvisado, iluminación deficiente, dificultad para desconectarse fuera de jornada y cortes eléctricos por tormentas.",
+        controles: "Verificación virtual de puesto remoto, entrega de kit ergonómico, Política de Desconexión Laboral (Ley 2191/2022) y guardado continuo en la nube."
+      }
+    };
+
+    const areaCards = document.querySelectorAll('.area-card');
+    const areaDetailBox = document.getElementById('areaDetailBox');
+
+    function renderAreaDetail(key) {
+      const info = AREAS_INFO[key];
+      areaDetailBox.innerHTML = `
+        <h3 class="text-base font-extrabold text-navy-900 mb-3">${info.title}</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs leading-relaxed">
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+            <span class="font-bold text-navy-800 block mb-1">Infraestructura y Equipos</span>
+            <p class="text-slate-600">${info.equipamiento}</p>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+            <span class="font-bold text-red-800 block mb-1">Peligros Prioritarios</span>
+            <p class="text-slate-600">${info.peligrosClave}</p>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+            <span class="font-bold text-emeraldbrand-700 block mb-1">Controles SG-SST</span>
+            <p class="text-slate-600">${info.controles}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    areaCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        areaCards.forEach((c) => {
+          c.classList.remove('active', 'border-2', 'border-navy-800', 'bg-blue-50/50');
+          c.classList.add('border', 'border-slate-200', 'bg-white');
+        });
+        card.classList.add('active', 'border-2', 'border-navy-800', 'bg-blue-50/50');
+        card.classList.remove('border', 'border-slate-200', 'bg-white');
+        renderAreaDetail(card.dataset.area);
+      });
+    });
+    renderAreaDetail('desarrollo');
+
+    // 4. ACTIVIDAD 1: 7 GRUPOS DE PELIGROS LABORALES
+    const HAZARDS_ACT1 = [
+      {
+        categoria: "Biológicos",
+        area: "Estaciones de desarrollo, soporte técnico y teletrabajo",
+        descripcion: "Uso compartido de escritorios, teclados, ratones, equipos devueltos a soporte y áreas comunes de alimentación que facilitan la transmisión de agentes patógenos respiratorios o gastrointestinales.",
+        control: "Desinfección periódica de periféricos compartidos, lavado frecuente de manos y protocolos de higiene en oficina y hogar."
+      },
+      {
+        categoria: "Físicos",
+        area: "Sala de servidores, estaciones de desarrollo y teletrabajo",
+        descripcion: "Ruido continuo de ventiladores y enfriamiento (>80 dB) más contrastes térmicos en sala de racks; iluminación deficiente o reflejos en pantallas que causan fatiga visual.",
+        control: "Aislamiento acústico, protección auditiva en sala técnica, persianas antirreflejo, 300–500 lux y regla visual 20-20-20."
+      },
+      {
+        categoria: "Químicos",
+        area: "Sala de servidores y banco de soporte técnico",
+        descripcion: "Acumulación de polvo fino al interior de gabinetes y equipos de cómputo, además de vapores de limpiadores dieléctricos y aerosoles electrónicos usados en espacios con ventilación limitada.",
+        control: "Limpieza con aspiradora ESD, ventilación adecuada, rotulado de envases, hojas de seguridad y uso de mascarilla y gafas."
+      },
+      {
+        categoria: "Psicosociales",
+        area: "Desarrollo de software, soporte nivel 2 y teletrabajo",
+        descripcion: "Altas demandas cognitivas, plazos de entrega estrictos, interrupciones por fallos en producción, guardias 24/7 y dificultad para desconectarse en trabajo remoto.",
+        control: "Batería de Riesgo Psicosocial (Res. 2764/2022), rotación justa de guardias, bloques de concentración y Política de Desconexión Laboral."
+      },
+      {
+        categoria: "Biomecánicos",
+        area: "Estaciones de desarrollo, soporte y puestos remotos",
+        descripcion: "Permanencia prolongada en posición sedente frente a pantallas, movimientos repetitivos de digitación/ratón y posturas forzadas por sillas o escritorios domésticos sin ajuste ergonómico.",
+        control: "Sillas ergonómicas regulables, soporte para portátil, teclado/mouse externos, higiene postural y pausas activas cada 2 horas."
+      },
+      {
+        categoria: "Condiciones de seguridad",
+        area: "Sala de servidores, oficinas y hogares de teletrabajadores",
+        descripcion: "Riesgo eléctrico en tableros, baterías UPS y multitomas sobrecargadas; partes móviles en ventiladores de racks sin guarda; cableado suelto en pasillos que provoca tropiezos.",
+        control: "Bloqueo y etiquetado (LOTO), rejillas protectoras en ventiladores, canalización de cableado y prohibición de regletas en cascada."
+      },
+      {
+        categoria: "Fenómenos naturales",
+        area: "Sede operativa (urbana) y viviendas en teletrabajo",
+        descripcion: "Eventos sísmicos con riesgo de caída de monitores o desplazamiento de racks, y lluvias intensas con filtraciones en zonas técnicas o cortes de energía durante tormentas.",
+        control: "Anclaje antisísmico de racks y estanterías, plan de emergencias, brigada capacitada, simulacros y respaldo en la nube/UPS."
+      }
+    ];
+
+    const hazardsGrid = document.getElementById('hazardsGrid');
+    const hazardPills = document.querySelectorAll('.hazard-pill');
+
+    function renderHazards(filterCat = 'ALL') {
+      const list = filterCat === 'ALL'
+        ? HAZARDS_ACT1
+        : HAZARDS_ACT1.filter((h) => h.categoria === filterCat);
+
+      hazardsGrid.innerHTML = list.map((item) => `
+        <article class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 flex flex-col justify-between hover:border-navy-700 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-1 rounded-lg bg-navy-900 text-white text-xs font-bold">${item.categoria}</span>
+              <span class="text-[11px] font-semibold text-emeraldbrand-700">GTC 45</span>
+            </div>
+            <p class="text-xs font-semibold text-navy-800 mb-2">Área: ${item.area}</p>
+            <p class="text-xs text-slate-700 leading-relaxed mb-3">${item.descripcion}</p>
+          </div>
+          <div class="pt-3 border-t border-slate-200 text-xs text-emeraldbrand-700">
+            <strong>Control preventivo:</strong> <span class="text-slate-700">${item.control}</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    hazardPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        hazardPills.forEach((p) => {
+          p.classList.remove('active', 'bg-navy-900', 'text-white');
+          p.classList.add('bg-slate-100', 'text-slate-700');
+        });
+        pill.classList.add('active', 'bg-navy-900', 'text-white');
+        pill.classList.remove('bg-slate-100', 'text-slate-700');
+        renderHazards(pill.dataset.hazard);
+      });
+    });
+    renderHazards('ALL');
+
+    // 5. ACTIVIDAD 2: GLOSARIO DE 30 TÉRMINOS SST
+    const GLOSSARY_TERMS = [
+      { id: 1, termino: "Peligro", categoria: "Conceptos fundamentales SST", definicion: "Fuente, situación o acto con potencial de causar daño en la salud de los trabajadores, en los equipos o en las instalaciones de la organización (Decreto 1072 de 2015).", ejemplo: "En la sala de servidores de AndesCore Soluciones Digitales S.A.S., un cable de alimentación de un rack ubicado sobre el pasillo de tránsito sin canaleta protectora constituye un peligro locativo y eléctrico con potencial de generar caídas o descargas.", control: "Canalización inmediata del cableado, señalización de piso y auditoría semanal del cuarto técnico." },
+      { id: 2, termino: "Riesgo", categoria: "Conceptos fundamentales SST", definicion: "Combinación de la probabilidad de que ocurra una o más exposiciones o eventos peligrosos y la severidad del daño que puede ser causada por estos.", ejemplo: "Un ingeniero de soporte de AndesCore tiene una alta probabilidad de sufrir fatiga visual y cefalea severa al trabajar 9 horas continuas frente a dos monitores con brillo excesivo y reflejos de ventana sin pausas.", control: "Instalación de persianas antirreflejo, calibración de brillo/contraste y pausas visuales cada 20 minutos." },
+      { id: 3, termino: "ATEL (Accidente de Trabajo y Enfermedad Laboral)", categoria: "Marco legal y reporte", definicion: "Sigla que agrupa los sucesos repentinos que sobrevienen por causa o con ocasión del trabajo (Accidente de Trabajo) y las patologías contraídas como resultado de la exposición a factores de riesgo inherentes a la actividad laboral (Enfermedad Laboral, Ley 1562 de 2012).", ejemplo: "Un desarrollador de AndesCore que sufre una descarga eléctrica leve al conectar una regleta defectuosa en su estación de trabajo (AT) o desarrolla epicondilitis crónica tras años de digitación sin apoyo ergonómico (EL).", control: "Reporte inmediato a la ARL dentro de las 48 horas hábiles (FURAT/FUREL) e investigación por parte del COPASST." },
+      { id: 4, termino: "Acto subestándar (Acto inseguro)", categoria: "Causalidad de incidentes", definicion: "Toda acción o práctica incorrecta ejecutada por el trabajador que puede causar un accidente de trabajo o enfermedad laboral al omitir normas o procedimientos seguros.", ejemplo: "Un técnico de infraestructura de AndesCore manipula el interior de una unidad UPS energizada sin desconectarla ni utilizar guantes dieléctricos para ahorrar tiempo durante un mantenimiento nocturno.", control: "Reinducción en seguridad eléctrica, supervisión de permisos de trabajo y aplicación estricta de protocolos LOTO." },
+      { id: 5, termino: "Condición insegura", categoria: "Causalidad de incidentes", definicion: "Todo elemento de los equipos, la materia prima, las herramientas, las máquinas, las instalaciones o el medio ambiente que se convierte en un peligro para las personas, los bienes, la operación y el medio ambiente.", ejemplo: "Una silla ergonómica en el área de QA de AndesCore tiene el pistón neumático dañado y el espaldar flojo, obligando al analista a mantener una postura encorvada durante toda la jornada.", control: "Retiro inmediato de la silla defectuosa, etiquetado de 'Fuera de servicio' y reemplazo por mobiliario certificado." },
+      { id: 6, termino: "Ergonomía cognitiva", categoria: "Ergonomía y factor humano", definicion: "Rama de la ergonomía que estudia los procesos mentales (percepción, memoria, razonamiento y respuesta motora) y cómo afectan las interacciones entre los seres humanos y otros elementos de un sistema, como interfaces de software.", ejemplo: "Los desarrolladores backend de AndesCore presentan errores frecuentes y agotamiento mental al operar un sistema de monitoreo con alertas poco claras, exceso de ventanas simultáneas y notificaciones sonoras constantes.", control: "Rediseño de tableros de observabilidad con jerarquía visual clara, agrupación de alertas críticas y bloques de trabajo profundo sin interrupciones." },
+      { id: 7, termino: "Síndrome Visual Informático (SVI)", categoria: "Salud ocupacional en TI", definicion: "Conjunto de síntomas oculares y visuales (sequedad ocular, ardor, visión borrosa, fatiga visual y cefalea) derivados del uso prolongado de pantallas de visualización de datos (PVD).", ejemplo: "Tras un sprint de cierre de dos semanas con jornadas extendidas frente al IDE de programación, el 45 % del equipo de desarrollo de AndesCore reporta ojos rojos, lagrimeo y dificultad para enfocar de lejos.", control: "Implementación de la regla 20-20-20, ajuste de distancia pantalla-ojo (50-70 cm) y exámenes optométricos periódicos." },
+      { id: 8, termino: "Síndrome del Túnel Carpiano (STC)", categoria: "Salud ocupacional en TI", definicion: "Neuropatía periférica causada por la compresión del nervio mediano a su paso por el túnel carpiano de la muñeca, asociada a movimientos repetitivos y posturas forzadas de extensión o flexión.", ejemplo: "Una desarrolladora frontend de AndesCore que trabaja desde su hogar en teletrabajo apoya directamente las muñecas sobre el borde afilado de un escritorio de vidrio mientras digita código por 8 horas diarias, presentando hormigueo nocturno en los dedos.", control: "Suministro de teclado ergonómico, reposamuñecas en gel, ajuste de altura de silla-mesa y programa de vigilancia epidemiológica osteomuscular." },
+      { id: 9, termino: "Riesgo psicosocial", categoria: "Psicosociología laboral", definicion: "Condiciones presentes en una situación laboral directamente relacionadas con la organización del trabajo, el contenido del puesto y la realización de la tarea, que tienen capacidad para afectar el bienestar o la salud física, psíquica o social del trabajador (Resolución 2764 de 2022).", ejemplo: "El equipo de soporte nivel 2 de AndesCore experimenta ansiedad e insomnio debido a turnos de disponibilidad 24/7 sin rotación equitativa y presión constante por acuerdos de nivel de servicio (SLA) de 15 minutos.", control: "Aplicación de la Batería de Riesgo Psicosocial, rotación justa de guardias y política de desconexión laboral." },
+      { id: 10, termino: "COPASST (Comité Paritario de Seguridad y Salud en el Trabajo)", categoria: "Organización y participación SST", definicion: "Organismo de promoción y vigilancia de las normas y reglamentos de Seguridad y Salud en el Trabajo dentro de la empresa, conformado por igual número de representantes del empleador y de los trabajadores (Resolución 2013 de 1986).", ejemplo: "En AndesCore (48 trabajadores), el COPASST está integrado por 1 representante principal y 1 suplente por el empleador y 1 principal y 1 suplente elegidos por votación de los empleados, realizando inspecciones mensuales en sede y encuestas virtuales a teletrabajadores.", control: "Reuniones mensuales documentadas en actas, seguimiento a indicadores de accidentalidad y participación en investigaciones de incidentes." },
+      { id: 11, termino: "Comité de Convivencia Laboral (CCL)", categoria: "Organización y participación SST", definicion: "Grupo de vigilancia conformado por representantes del empleador y de los trabajadores encargado de prevenir y corregir conductas de acoso laboral y promover un ambiente de trabajo sano y respetuoso (Resolución 3461 de 2025).", ejemplo: "Un desarrollador junior de AndesCore presenta una queja confidencial ante el CCL por descalificaciones públicas constantes de un líder técnico durante las ceremonias Daily Scrum.", control: "Activación del protocolo confidencial de escucha, mediación entre las partes y talleres de liderazgo empático y comunicación asertiva." },
+      { id: 12, termino: "Plan de Emergencias y Contingencias", categoria: "Preparación ante emergencias", definicion: "Instrumento de planeación que define políticas, organización, recursos y procedimientos operativos normalizados para prevenir y mitigar las consecuencias de eventos naturales, tecnológicos o sociales que puedan afectar a las personas y la infraestructura.", ejemplo: "Ante una alerta sísmica en la sede de AndesCore, la brigada de emergencias guía la evacuación ordenada hacia el punto de encuentro externo mientras el sistema de respaldo eléctrico mantiene el apagado seguro de servidores.", control: "Realización de simulacros anuales (incluyendo protocolo de reporte para teletrabajadores), señalización fotoluminiscente y botiquines equipados." },
+      { id: 13, termino: "Pausa activa", categoria: "Promoción y prevención", definicion: "Breve descanso durante la jornada laboral (5 a 10 minutos cada 2 horas) en el que se realizan ejercicios físicos de estiramiento, movilidad articular, gimnasia ocular y relajación mental para recuperar energía y prevenir trastornos osteomusculares.", ejemplo: "A las 10:00 a. m. y 3:30 p. m., una extensión integrada en el chat corporativo de AndesCore invita a desarrolladores y analistas remotos a realizar estiramientos cervicales, de antebrazos y ejercicios de enfoque visual.", control: "Registro digital de participación y rotación de líderes de pausas activas por célula ágil." },
+      { id: 14, termino: "Matriz de Peligros (IPER)", categoria: "Gestión de riesgos SST", definicion: "Herramienta metodológica sistemática (como la GTC 45 en Colombia) utilizada para identificar los peligros en cada proceso, evaluar el nivel de probabilidad y consecuencia, valorar la aceptabilidad del riesgo y establecer controles.", ejemplo: "El responsable de SST de AndesCore actualiza la matriz IPER al incorporar el proceso de teletrabajo, clasificando el riesgo biomecánico por posturas prolongadas como 'No Aceptable con Control Específico' hasta verificar cada puesto doméstico.", control: "Revisión anual de la matriz IPER o cada vez que ocurra un accidente grave o cambio tecnológico/locativo." },
+      { id: 15, termino: "Jerarquía de controles", categoria: "Gestión de riesgos SST", definicion: "Orden de prioridad establecido para seleccionar medidas de intervención frente a un riesgo: 1) Eliminación, 2) Sustitución, 3) Controles de ingeniería, 4) Controles administrativos/señalización y 5) Equipos de Protección Personal (EPP).", ejemplo: "Para controlar el ruido de 82 dB en la sala de servidores de AndesCore, en lugar de limitarse a entregar tapones auditivos (EPP), se opta por aislar acústicamente el cuarto (control de ingeniería) y restringir el ingreso solo a mantenimiento programado (control administrativo).", control: "Documentación de cada medida en la matriz IPER priorizando controles en la fuente y el medio." },
+      { id: 16, termino: "Bloqueo y etiquetado (LOTO - Lockout/Tagout)", categoria: "Seguridad eléctrica e infraestructura", definicion: "Conjunto de procedimientos de seguridad diseñados para garantizar que los equipos eléctricos o mecánicos estén completamente desenergizados y no puedan ser encendidos accidentalmente mientras se realiza mantenimiento o reparación.", ejemplo: "Antes de reemplazar un banco de baterías o revisar ventiladores en el rack de AndesCore, el ingeniero de infraestructura apaga y baja el breaker principal, coloca un candado personal y fija una tarjeta de advertencia con su nombre y hora.", control: "Verificación de ausencia de tensión con multímetro certificado antes de tocar componentes internos." },
+      { id: 17, termino: "Incidente de trabajo", categoria: "Causalidad de incidentes", definicion: "Suceso acaecido en el curso del trabajo o en relación con este, que tuvo el potencial de ser un accidente, en el que hubo personas involucradas sin que sufrieran lesiones o se presentaran daños a la propiedad y/o pérdida en los procesos (Resolución 1401 de 2007).", ejemplo: "Un soporte metálico de un monitor secundario se desprende parcialmente en una estación de desarrollo de AndesCore y cae sobre el escritorio sin golpear al programador.", control: "Reporte en el módulo de incidentes, revisión de todos los brazos articulados de monitores de la oficina y ajuste de tornillería." },
+      { id: 18, termino: "Teletrabajo / Trabajo remoto", categoria: "Modalidades laborales TI", definicion: "Forma de organización laboral que consiste en el desempeño de actividades remuneradas utilizando como soporte las Tecnologías de la Información y la Comunicación (TIC) para el contacto entre trabajador y empresa, sin requerir presencia física en un sitio específico (Ley 1221 de 2008 y Ley 2121 de 2021).", ejemplo: "El 40 % de los desarrolladores de AndesCore labora desde sus viviendas, por lo cual la empresa realiza una verificación virtual asistida de condiciones ergonómicas, iluminación y seguridad eléctrica en sus puestos remotos.", control: "Entrega de kit ergonómico (base para portátil, teclado y mouse externos) y guía de autocuidado en casa." },
+      { id: 19, termino: "Desconexión laboral", categoria: "Psicosociología laboral", definicion: "Derecho de todos los trabajadores a no tener contacto, por cualquier medio o herramienta tecnológica, con cuestiones relacionadas con su ámbito o actividad laboral en horarios por fuera de la jornada ordinaria o convenida (Ley 2191 de 2022).", ejemplo: "AndesCore configura políticas en sus herramientas de mensajería y repositorios Git para evitar el envío de mensajes no urgentes después de las 6:00 p. m. y durante fines de semana, respetando el descanso de los desarrolladores.", control: "Publicación de la Política de Desconexión Laboral y canales exclusivos únicamente para incidentes críticos de producción." },
+      { id: 20, termino: "Higiene postural", categoria: "Ergonomía y factor humano", definicion: "Conjunto de normas, consejos y actitudes posturales, tanto estáticas como dinámicas, encaminadas a mantener una alineación correcta de la columna vertebral y evitar lesiones osteomusculares.", ejemplo: "Durante las sesiones de revisión de código en AndesCore, se observa que varios programadores adelantan el cuello hacia la pantalla ('postura de tortuga') por tener el monitor demasiado bajo.", control: "Elevación del borde superior del monitor a la altura de los ojos, apoyo lumbar completo y pies firmes sobre el piso o reposapiés." },
+      { id: 21, termino: "Carga mental de trabajo", categoria: "Psicosociología laboral", definicion: "Conjunto de requerimientos psicofísicos a los que se ve sometido el trabajador a lo largo de su jornada laboral, derivados de la cantidad de información que debe procesar, la complejidad de las decisiones y la presión temporal.", ejemplo: "Un arquitecto de software de AndesCore debe depurar simultáneamente una caída en producción, responder consultas de tres desarrolladores y estimar un nuevo módulo en menos de dos horas.", control: "Asignación de roles de guardia dedicados ('bombero del sprint') para proteger la concentración del resto del equipo." },
+      { id: 22, termino: "Síndrome de Burnout (Desgaste profesional)", categoria: "Salud ocupacional en TI", definicion: "Trastorno derivado del estrés laboral crónico no gestionado exitosamente, caracterizado por agotamiento emocional extremo, despersonalización o cinismo frente al trabajo y disminución de la eficacia profesional (CIE-11).", ejemplo: "Tras tres meses consecutivos de horas extras para lanzar una plataforma financiera, un líder técnico de AndesCore presenta irritabilidad, apatía, errores recurrentes en código y ausentismo frecuente.", control: "Redistribución de cargas en el backlog, acompañamiento psicológico con la ARL y compensación efectiva de tiempo libre." },
+      { id: 23, termino: "EPP (Elementos de Protección Personal)", categoria: "Seguridad eléctrica e infraestructura", definicion: "Todo equipo, aparato o dispositivo especialmente proyectado y fabricado para preservar el cuerpo humano, en todo o en parte, de riesgos específicos de accidentes del trabajo o enfermedades profesionales.", ejemplo: "Cuando el personal de infraestructura de AndesCore realiza limpieza interna de servidores con aire comprimido o manipulación de tableros eléctricos desenergizados, utiliza gafas de seguridad, mascarilla contra material particulado y guantes dieléctricos.", control: "Matriz de EPP por cargo, entrega con firma de recibido e inspección periódica de estado y certificación." },
+      { id: 24, termino: "Inspección de seguridad", categoria: "Gestión de riesgos SST", definicion: "Técnica analítica preventiva que consiste en la observación directa y sistemática de instalaciones, equipos, procesos y prácticas laborales para identificar condiciones y actos inseguros antes de que ocurran accidentes.", ejemplo: "El coordinador SST y un miembro del COPASST recorren mensualmente las estaciones de desarrollo y el cuarto de racks de AndesCore verificando extintores, guardas de ventiladores, temperatura ambiental y estado de tomas eléctricas.", control: "Lista de chequeo digitalizada con registro fotográfico y plazos de cierre de hallazgos." },
+      { id: 25, termino: "Vigilancia epidemiológica ocupacional (SVE)", categoria: "Salud ocupacional en TI", definicion: "Recolección sistemática, análisis e interpretación de datos sobre la salud de los trabajadores expuestos a un factor de riesgo específico, con el fin de detectar precozmente alteraciones y orientar acciones preventivas.", ejemplo: "Con base en los exámenes médicos periódicos de los 48 trabajadores de AndesCore, se crea un SVE Osteomuscular y Visual que realiza seguimiento semestral a los programadores con síntomas tempranos.", control: "Intervención ergonómica individualizada y remisión oportuna a medicina laboral." },
+      { id: 26, termino: "Riesgo eléctrico", categoria: "Seguridad eléctrica e infraestructura", definicion: "Posibilidad de circulación de corriente eléctrica a través del cuerpo humano o de generación de arcos eléctricos, incendios o explosiones originados por instalaciones, equipos o baterías energizadas (RETIE).", ejemplo: "Sobrecarga de multitomas en una isla de trabajo de AndesCore donde se conectan simultáneamente seis portátiles, doce monitores, cargadores y un calentador portátil.", control: "Prohibición de conexión en cascada de multitomas, circuitos regulados dedicados y mantenimiento termográfico de tableros." },
+      { id: 27, termino: "Confort térmico e iluminación", categoria: "Higiene industrial", definicion: "Condiciones ambientales de temperatura, humedad, velocidad del aire y niveles lumínicos (lux) que permiten al trabajador desarrollar sus tareas sin fatiga física ni visual.", ejemplo: "En el área de desarrollo de AndesCore se garantiza una iluminación entre 300 y 500 lux sin deslumbramiento directo sobre pantallas y una temperatura entre 20 °C y 23 °C, diferenciada de la sala de racks (18 °C).", control: "Mediciones higiénicas anuales (luxometría y confort térmico) y mantenimiento de luminarias LED y sistemas HVAC." },
+      { id: 28, termino: "Brigada de emergencias", categoria: "Preparación ante emergencias", definicion: "Grupo de trabajadores organizados, capacitados y entrenados para prevenir y controlar situaciones de emergencia en sus fases iniciales (evacuación, primeros auxilios y control de conatos de incendio).", ejemplo: "Seis colaboradores de AndesCore conforman la brigada integral y saben operar extintores de agente limpio (Solkaflam/CO2) adecuados para incendios eléctricos en la sala de servidores sin dañar los equipos.", control: "Capacitación certificada semestral y dotación de chalecos, linternas y radios de comunicación." },
+      { id: 29, termino: "RAEE (Residuos de Aparatos Eléctricos y Electrónicos)", categoria: "Gestión ambiental y SST", definicion: "Aparatos eléctricos o electrónicos que han alcanzado el final de su vida útil y pasan a ser residuos, los cuales requieren manejo diferenciado por contener sustancias peligrosas y materiales recuperables (Ley 1672 de 2013).", ejemplo: "Al renovar 15 computadores portátiles, 8 monitores y 4 baterías de UPS en AndesCore, se almacenan temporalmente en un área ventilada y seca antes de entregarlos a un gestor ambiental licenciado.", control: "Certificado de disposición final de RAEE y prohibición de almacenamiento prolongado en pasillos o bodegas improvisadas." },
+      { id: 30, termino: "SG-SST (Sistema de Gestión de la Seguridad y Salud en el Trabajo)", categoria: "Marco legal y reporte", definicion: "Proceso lógico y por etapas, basado en la mejora continua (ciclo PHVA), que incluye la política, organización, planificación, aplicación, evaluación, auditoría y acciones de mejora con el objetivo de anticipar, reconocer, evaluar y controlar los riesgos laborales (Decreto 1072 de 2015).", ejemplo: "AndesCore Soluciones Digitales S.A.S. articula su matriz IPER, las inspecciones al cuarto de racks, el programa de teletrabajo seguro y el plan de emergencias dentro de un plan anual de trabajo del SG-SST evaluado mediante indicadores de estructura, proceso y resultado.", control: "Evaluación anual de estándares mínimos (Resolución 0312 de 2019) y revisión por la alta dirección." }
+    ];
+
+    const glossarySearchInput = document.getElementById('glossarySearchInput');
+    const glossaryCategorySelect = document.getElementById('glossaryCategorySelect');
+    const glossaryCardsGrid = document.getElementById('glossaryCardsGrid');
+    const glossaryCounterBadge = document.getElementById('glossaryCounterBadge');
+
+    // Populate unique categories
+    const uniqueCats = [...new Set(GLOSSARY_TERMS.map((t) => t.categoria))];
+    uniqueCats.forEach((cat) => {
+      const opt = document.createElement('option');
+      opt.value = cat;
+      opt.textContent = cat;
+      glossaryCategorySelect.appendChild(opt);
+    });
+
+    function renderGlossary() {
+      const query = glossarySearchInput.value.trim().toLowerCase();
+      const selectedCat = glossaryCategorySelect.value;
+
+      const filtered = GLOSSARY_TERMS.filter((item) => {
+        const matchCat = selectedCat === 'ALL' || item.categoria === selectedCat;
+        const matchQuery = !query ||
+          item.termino.toLowerCase().includes(query) ||
+          item.definicion.toLowerCase().includes(query) ||
+          item.ejemplo.toLowerCase().includes(query) ||
+          item.control.toLowerCase().includes(query) ||
+          item.categoria.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      glossaryCounterBadge.textContent = `Mostrando ${filtered.length} de ${GLOSSARY_TERMS.length} términos`;
+
+      if (filtered.length === 0) {
+        glossaryCardsGrid.innerHTML = `
+          <div class="col-span-full p-8 text-center rounded-2xl bg-slate-50 border border-slate-200 text-slate-500 text-sm">
+            No se encontraron términos que coincidan con tu búsqueda. Intenta con otra palabra clave.
+          </div>
+        `;
+        return;
+      }
+
+      glossaryCardsGrid.innerHTML = filtered.map((item) => `
+        <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-navy-700 transition flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h3 class="font-bold text-base text-navy-900">
+                <span class="text-emeraldbrand-700 font-extrabold mr-1">#${String(item.id).padStart(2, '0')}</span>
+                ${item.termino}
+              </h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-navy-800 text-[11px] font-semibold shrink-0">
+                ${item.categoria}
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-3">${item.definicion}</p>
+          </div>
+          <div class="space-y-2 pt-3 border-t border-slate-100 text-xs leading-relaxed">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-700">
+              <strong class="text-navy-900">Situación en AndesCore:</strong> ${item.ejemplo}
+            </div>
+            <div class="p-3 rounded-xl bg-emeraldbrand-50/70 border border-teal-200/80 text-slate-800">
+              <strong class="text-emeraldbrand-700">Control SST:</strong> ${item.control}
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    glossarySearchInput.addEventListener('input', renderGlossary);
+    glossaryCategorySelect.addEventListener('change', renderGlossary);
+    document.getElementById('glossaryResetBtn').addEventListener('click', () => {
+      glossarySearchInput.value = '';
+      glossaryCategorySelect.value = 'ALL';
+      renderGlossary();
+    });
+    renderGlossary();
+
+    // 6. ACTIVIDAD 3: TALLER DE LEGISLACIÓN BÁSICA SST (20 PUNTOS)
+    const LEGISLATION_ITEMS = [
+      {
+        num: 1,
+        pregunta: "Nombre y explique los componentes o subsistemas de los cuales se compone la Ley 100 de 1993.",
+        norma: "Ley 100 de 1993",
+        respuesta: `La Ley 100 de 1993 creó el Sistema de Seguridad Social Integral en Colombia estructurado en cuatro (4) grandes componentes o libros:<br/>
+        <strong>1. Sistema General de Pensiones (Libro I):</strong> Ampara contra las contingencias derivadas de la vejez, la invalidez y la muerte mediante pensiones y prestaciones económicas bajo dos regímenes solidarios pero excluyentes: Régimen Solidario de Prima Media con Prestación Definida (Colpensiones) y Régimen de Ahorro Individual con Solidaridad (AFP).<br/>
+        <strong>2. Sistema General de Seguridad Social en Salud - SGSSS (Libro II):</strong> Regula el servicio público esencial de salud garantizando promoción, prevención, diagnóstico, tratamiento y rehabilitación.<br/>
+        <strong>3. Sistema General de Riesgos Laborales - SGRL (Libro III, modificado por la Ley 1562 de 2012):</strong> Conjunto de entidades públicas y privadas, normas y procedimientos destinados a prevenir, proteger y atender a los trabajadores de los efectos de enfermedades y accidentes laborales.<br/>
+        <strong>4. Servicios Sociales Complementarios (Libro IV):</strong> Programas de auxilios e inclusión social dirigidos a población vulnerable o adultos mayores en condición de indigencia.<br/>
+        <em>Aplicación en AndesCore S.A.S.:</em> Los 48 colaboradores (presenciales y teletrabajadores) están afiliados simultáneamente a salud, pensión y riesgos laborales.`
+      },
+      {
+        num: 2,
+        pregunta: "¿Qué significan las siguientes siglas o acrónimos: EPS, ARL, IPS, PBS, ADRES y AFP?",
+        norma: "Seguridad Social Integral",
+        respuesta: `
+        <strong>• EPS (Entidad Promotora de Salud):</strong> Responsable de la afiliación, registro, recaudo de cotizaciones y organización de la prestación del Plan de Beneficios en Salud.<br/>
+        <strong>• ARL (Administradora de Riesgos Laborales):</strong> Entidad aseguradora encargada de afiliar al SGRL, asesorar en prevención (SG-SST) y reconocer prestaciones asistenciales y económicas por ATEL.<br/>
+        <strong>• IPS (Institución Prestadora de Servicios de Salud):</strong> Clínicas, hospitales, centros médicos y laboratorios habilitados para prestar directamente la atención en salud.<br/>
+        <strong>• PBS (Plan de Beneficios en Salud):</strong> Conjunto de servicios, tecnologías en salud, medicamentos y procedimientos a los que tienen derecho los afiliados al SGSSS.<br/>
+        <strong>• ADRES (Administradora de los Recursos del Sistema General de Seguridad Social en Salud):</strong> Entidad que administra y gira los recursos financieros del SGSSS (UPC, presupuestos máximos, reclamaciones).<br/>
+        <strong>• AFP (Administradora de Fondos de Pensiones y Cesantías):</strong> Sociedades encargadas de administrar los aportes pensionales del Régimen de Ahorro Individual con Solidaridad (RAIS) y las cesantías.`
+      },
+      {
+        num: 3,
+        pregunta: "La Ley 1438 de 2011 complementó el Sistema General de Seguridad Social en Salud y planteó la modificación de los dos regímenes existentes; nómbrelos y explíquelos.",
+        norma: "Ley 1438 de 2011",
+        respuesta: `La Ley 1438 de 2011 fortaleció el SGSSS mediante la Atención Primaria en Salud (APS), la unificación del plan de beneficios y la portabilidad nacional, consolidando los dos regímenes de afiliación:<br/>
+        <strong>1. Régimen Contributivo:</strong> Rige la vinculación de individuos y familias con capacidad de pago mediante una cotización financiada directamente por el afiliado o en concurrencia con su empleador (trabajadores dependientes, servidores públicos, pensionados e independientes con capacidad de pago).<br/>
+        <strong>2. Régimen Subsidiado:</strong> Mecanismo mediante el cual la población más pobre y vulnerable sin capacidad de pago accede a los servicios de salud a través de un subsidio financiado con recursos fiscales del Estado y del fondo de solidaridad.<br/>
+        <em>Aplicación en AndesCore S.A.S.:</em> Todos los empleados pertenecen al Régimen Contributivo y cuentan con portabilidad nacional en caso de teletrabajar desde otros municipios.`
+      },
+      {
+        num: 4,
+        pregunta: "¿Qué reglamenta la Resolución 2013 de 1986?",
+        norma: "Resolución 2013 de 1986",
+        respuesta: `Reglamenta la organización y funcionamiento de los Comités de Medicina, Higiene y Seguridad Industrial en los lugares de trabajo, denominados actualmente <strong>Comités Paritarios de Seguridad y Salud en el Trabajo (COPASST)</strong> (Decreto 1295 de 1994 y Ley 1562 de 2012). Establece su obligatoriedad en empresas con 10 o más trabajadores, su composición paritaria, la elección democrática de los representantes de los trabajadores, reuniones mensuales, quórum y funciones del comité, presidente y secretario.`
+      },
+      {
+        num: 5,
+        pregunta: "¿Qué es el Comité Paritario de Seguridad y Salud en el Trabajo (COPASST)?",
+        norma: "Res. 2013/1986 · Decreto 1072/2015",
+        respuesta: `Es un organismo bipartito y paritario de promoción, consulta, participación y vigilancia de las normas y reglamentos de Seguridad y Salud en el Trabajo dentro de una empresa. Se denomina "paritario" porque cuenta con igual número de representantes del empleador y de los trabajadores. Sirve como puente de comunicación entre la gerencia y los empleados para identificar peligros, proponer controles, realizar inspecciones e investigar accidentes laborales.`
+      },
+      {
+        num: 6,
+        pregunta: "¿Cómo debe estar compuesto el Comité Paritario de Seguridad y Salud en el Trabajo en una empresa?",
+        norma: "Resolución 2013 de 1986 (Art. 2)",
+        respuesta: `Según el número total de trabajadores de la empresa (con igual número de principales y suplentes por cada parte):<br/>
+        • <strong>Menos de 10 trabajadores:</strong> No conforma COPASST; se designa un Vigía de SST (Resolución 0312 de 2019).<br/>
+        • <strong>De 10 a 49 trabajadores:</strong> 1 representante principal por el empleador y 1 por los trabajadores, con sus respectivos suplentes.<br/>
+        • <strong>De 50 a 499 trabajadores:</strong> 2 representantes principales por cada parte, con sus suplentes.<br/>
+        • <strong>De 500 a 999 trabajadores:</strong> 3 representantes principales por cada parte, con sus suplentes.<br/>
+        • <strong>De 1.000 o más trabajadores:</strong> 4 representantes principales por cada parte, con sus suplentes.<br/>
+        <em>Aplicación en AndesCore S.A.S.:</em> Con <strong>48 trabajadores</strong> (rango 10 a 49), le corresponde <strong>1 representante principal y 1 suplente por el empleador</strong> y <strong>1 principal y 1 suplente por los trabajadores</strong> (4 integrantes en total, periodo de 2 años).`
+      },
+      {
+        num: 7,
+        pregunta: "¿Cada cuánto se debe reunir el Comité Paritario de Seguridad y Salud en el Trabajo y en qué lugar?",
+        norma: "Resolución 2013 de 1986 (Art. 7)",
+        respuesta: `Debe reunirse por lo menos <strong>una (1) vez al mes</strong> en el local de la empresa y dentro del horario de trabajo (el empleador debe otorgar mínimo 4 horas semanales dentro de la jornada laboral para las actividades del comité). En caso de accidente grave o riesgo inminente, se reúne de manera extraordinaria con el responsable del área dentro de los <strong>cinco (5) días</strong> siguientes al evento. En modalidad híbrida/teletrabajo se habilitan sesiones virtuales sincrónicas con acta formal.`
+      },
+      {
+        num: 8,
+        pregunta: "En el COPASST, ¿quién nombra los representantes del empleador? ¿Quién nombra los representantes de los trabajadores?",
+        norma: "Resolución 2013 de 1986 (Arts. 5 y 9)",
+        respuesta: `• <strong>Representantes del empleador:</strong> Son nombrados directamente por el empleador (gerencia o representante legal), quien también designa entre ellos al Presidente del COPASST.<br/>
+        • <strong>Representantes de los trabajadores:</strong> Son elegidos libremente por los mismos trabajadores mediante votación secreta, libre y democrática convocada por la empresa, con acta de escrutinio.<br/>
+        <em>Aplicación en AndesCore S.A.S.:</em> Se utiliza una votación electrónica interna auditada para garantizar la participación del 60% presencial y del 40% en teletrabajo.`
+      },
+      {
+        num: 9,
+        pregunta: "¿Cuál es el objeto del Decreto 1477 de 2014?",
+        norma: "Decreto 1477 de 2014 (Mod. Decreto 676 de 2020)",
+        respuesta: `Tiene por objeto expedir la <strong>Tabla de Enfermedades Laborales</strong> vigente en Colombia. Se divide en dos secciones: la <strong>Sección I</strong> identifica los agentes etiológicos y factores de riesgo ocupacional (químicos, físicos, biológicos, psicosociales y ergonómicos) para prevención, y la <strong>Sección II</strong> clasifica los grupos de enfermedades para diagnóstico médico laboral (como el síndrome del túnel carpiano y trastornos derivados del estrés laboral en desarrolladores de software).`
+      },
+      {
+        num: 10,
+        pregunta: "¿Qué reglamenta la Resolución 3461 de 2025?",
+        norma: "Resolución 3461 de 2025 (MinTrabajo)",
+        respuesta: `Actualiza y reglamenta la conformación, funcionamiento y gestión de los <strong>Comités de Convivencia Laboral (CCL)</strong> en entidades públicas y empresas privadas, derogando las Resoluciones 652 y 1356 de 2012. Refuerza su integración bipartita y paritaria, establece inhabilidades para integrantes con quejas activas o recientes de acoso, fija reuniones ordinarias trimestrales (y extraordinarias cuando se requiera), protege la confidencialidad en el trámite conciliatorio y articula el CCL con la prevención del riesgo psicosocial y salud mental.`
+      },
+      {
+        num: 11,
+        pregunta: "Nombre y explique las modalidades de acoso laboral que se expresan en la Ley 1010 de 2006.",
+        norma: "Ley 1010 de 2006 (Art. 2)",
+        respuesta: `La Ley 1010 de 2006 define seis (6) modalidades de acoso laboral:<br/>
+        <strong>1. Maltrato laboral:</strong> Acto de violencia contra la integridad física o moral, libertad física/sexual o bienes del trabajador, o expresión verbal injuriosa o ultrajante.<br/>
+        <strong>2. Persecución laboral:</strong> Conductas reiteradas o arbitrarias que buscan inducir la renuncia mediante descalificación, carga excesiva y cambios permanentes de horario.<br/>
+        <strong>3. Discriminación laboral:</strong> Trato diferenciado injustificado por raza, género, edad, origen, credo, preferencia política o situación social.<br/>
+        <strong>4. Entorpecimiento laboral:</strong> Obstaculizar o retardar la labor privando, ocultando o inutilizando insumos, documentos o accesos a sistemas/repositorios.<br/>
+        <strong>5. Inequidad laboral:</strong> Asignación de funciones a menosprecio del trabajador o desproporcionadas frente a sus pares.<br/>
+        <strong>6. Desprotección laboral:</strong> Poner en riesgo la integridad y seguridad del trabajador ordenando labores sin requisitos mínimos de protección.`
+      },
+      {
+        num: 12,
+        pregunta: "De acuerdo con la Resolución 1401 de 2007 y la Ley 1562 de 2012, defina incidente, accidente de trabajo y enfermedad laboral.",
+        norma: "Res. 1401/2007 · Ley 1562/2012",
+        respuesta: `• <strong>Incidente de trabajo (Res. 1401/2007, art. 3):</strong> Suceso acaecido en el curso del trabajo o en relación con este, que tuvo el potencial de ser un accidente, en el que hubo personas involucradas sin que sufrieran lesiones o se presentaran daños a la propiedad y/o pérdida en los procesos.<br/>
+        • <strong>Accidente de trabajo (Ley 1562/2012, art. 3):</strong> Todo suceso repentino que sobrevenga por causa o con ocasión del trabajo, y que produzca en el trabajador una lesión orgánica, una perturbación funcional o psiquiátrica, una invalidez o la muerte.<br/>
+        • <strong>Enfermedad laboral (Ley 1562/2012, art. 4):</strong> La contraída como resultado de la exposición a factores de riesgo inherentes a la actividad laboral o del medio en el que el trabajador se ha visto obligado a trabajar.`
+      },
+      {
+        num: 13,
+        pregunta: "¿Quiénes deben estar afiliados al Sistema General de Riesgos Laborales?",
+        norma: "Ley 1562 de 2012 (Art. 2)",
+        respuesta: `• <strong>Afiliados obligatorios:</strong> Trabajadores dependientes nacionales o extranjeros con contrato laboral y servidores públicos; contratistas de prestación de servicios con duración superior a un (1) mes; trabajadores independientes en actividades de alto riesgo (clases IV y V); miembros de agremiaciones/asociaciones que generen ingresos; afiliados a Cooperativas y Precooperativas de Trabajo Asociado; jubilados/pensionados reincorporados como dependientes; y estudiantes en práctica o entrenamiento que involucre riesgo ocupacional (Decreto 055 de 2015).<br/>
+        • <strong>Afiliados voluntarios:</strong> Trabajadores independientes e informales no obligados que coticen previamente al régimen contributivo de salud (Decreto 1563 de 2016).`
+      },
+      {
+        num: 14,
+        pregunta: "Según la normatividad, ¿cuándo se considera accidente de trabajo? (Incluya su aplicación en trabajo en casa o teletrabajo).",
+        norma: "Ley 1562/2012 · Ley 1221/2008 · Ley 2088/2021",
+        respuesta: `Se considera accidente de trabajo todo suceso repentino ocurrido: 1) Por causa o con ocasión del trabajo; 2) Durante la ejecución de órdenes o bajo autoridad del empleador, aún fuera del lugar y horas de trabajo; 3) Durante el traslado suministrado por el empleador; 4) En ejercicio de función sindical; y 5) En actividades recreativas, deportivas o culturales por cuenta o representación del empleador.<br/>
+        <strong>Aplicación en teletrabajo y trabajo en casa:</strong> Los teletrabajadores tienen las mismas garantías en riesgos laborales. Si un desarrollador remoto sufre una descarga eléctrica al conectar su portátil corporativo o una caída al desplazarse dentro de su espacio de trabajo autorizado durante su jornada laboral, se considera accidente de trabajo. Eventos estrictamente domésticos ajenos a la labor no son laborales.`
+      },
+      {
+        num: 15,
+        pregunta: "Nombre las prestaciones asistenciales a las que tiene derecho un trabajador que sufre un accidente de trabajo o una enfermedad laboral.",
+        norma: "Decreto Ley 1295 de 1994 (Art. 5)",
+        respuesta: `Todo trabajador que sufra un ATEL tiene derecho a:<br/>
+        a) Asistencia médica, quirúrgica, terapéutica y farmacéutica.<br/>
+        b) Servicios de hospitalización.<br/>
+        c) Servicio odontológico.<br/>
+        d) Suministro de medicamentos.<br/>
+        e) Servicios auxiliares de diagnóstico y tratamiento.<br/>
+        f) Prótesis y órtesis, su reparación y reposición.<br/>
+        g) Rehabilitaciones física y profesional.<br/>
+        h) Gastos de traslado necesarios para la prestación de estos servicios.`
+      },
+      {
+        num: 16,
+        pregunta: "Nombre y explique las prestaciones económicas a las que tiene derecho un trabajador que sufre un accidente de trabajo o una enfermedad laboral.",
+        norma: "Decreto Ley 1295/1994 · Ley 776/2002",
+        respuesta: `<strong>1. Subsidio por incapacidad temporal:</strong> 100% del salario base de cotización desde el día siguiente al accidente (o diagnóstico de enfermedad laboral) hasta la rehabilitación o dictamen (hasta 180 días, prorrogables por 180 más).<br/>
+        <strong>2. Indemnización por incapacidad permanente parcial:</strong> Pago único (entre 2 y 24 salarios base) cuando hay disminución definitiva de capacidad laboral entre el 5% y menos del 50%.<br/>
+        <strong>3. Pensión de invalidez:</strong> Renta mensual cuando se pierde el 50% o más de la capacidad laboral (60% del IBL si es 50%–65.9%; 75% del IBL si es ≥66%, más 15% si requiere auxilio de otra persona).<br/>
+        <strong>4. Pensión de sobrevivientes:</strong> Pensión mensual para beneficiarios de ley en caso de muerte del afiliado o pensionado por invalidez laboral.<br/>
+        <strong>5. Auxilio funerario:</strong> Reembolso a quien sufrague los gastos de entierro (entre 5 y 10 SMLMV).`
+      },
+      {
+        num: 17,
+        pregunta: "¿Cuál es el objeto de la Resolución 1401 de 2007?",
+        norma: "Resolución 1401 de 2007 (Art. 1)",
+        respuesta: `Establecer obligaciones y requisitos mínimos para realizar la investigación de incidentes y accidentes de trabajo, con el fin de identificar las causas, hechos y situaciones que los han generado e implementar las medidas correctivas encaminadas a eliminar o minimizar condiciones de riesgo y evitar su recurrencia.`
+      },
+      {
+        num: 18,
+        pregunta: "Realice un resumen del artículo 6 al artículo 10 de la Resolución 1401 de 2007.",
+        norma: "Resolución 1401 de 2007 (Arts. 6 a 10)",
+        respuesta: `• <strong>Artículo 6 (Metodología):</strong> El aportante puede usar la metodología de investigación que más se ajuste a su actividad y desarrollo técnico para identificar causas y prevenir eventos.<br/>
+        • <strong>Artículo 7 (Equipo investigador):</strong> Integrado mínimo por el jefe inmediato/supervisor, un representante del COPASST o Vigía y el encargado del SG-SST; si es grave o mortal participa un profesional con licencia en SST y personal de diseño/mantenimiento.<br/>
+        • <strong>Artículo 8 (Trabajadores no vinculados por contrato laboral):</strong> En trabajadores en misión, asociados o independientes, la investigación es responsabilidad conjunta de ambas partes (usuaria/contratante y temporal/cooperativa).<br/>
+        • <strong>Artículo 9 (Contenido del informe):</strong> Debe incluir las variables del informe de AT y el relato completo y detallado de los hechos (cuándo, dónde, qué hacía, por qué, con quién, qué elementos usaba y cómo ocurrió).<br/>
+        • <strong>Artículo 10 (Descripción de las causas):</strong> Debe detallar tanto las causas inmediatas (actos y condiciones subestándar) como las causas básicas (factores personales y factores del trabajo).`
+      },
+      {
+        num: 19,
+        pregunta: "¿Cuál es el objeto de la Resolución 0312 de 2019?",
+        norma: "Resolución 0312 de 2019 (Art. 1)",
+        respuesta: `Establecer los Estándares Mínimos del Sistema de Gestión de Seguridad y Salud en el Trabajo (SG-SST) aplicables a todos los empleadores y contratantes, diferenciados según el número de trabajadores y el nivel de riesgo de la actividad económica para garantizar condiciones básicas de protección laboral.`
+      },
+      {
+        num: 20,
+        pregunta: "¿Cuáles son los estándares mínimos que debe cumplir una empresa de acuerdo con los artículos 3, 4, 9, 10, 16 y 17 de la Resolución 0312 de 2019? (Indique cuál grupo aplica a su empresa ficticia base).",
+        norma: "Resolución 0312 de 2019 (Arts. 3, 4, 9, 10, 16 y 17)",
+        respuesta: `• <strong>Artículos 3 y 4 (≤ 10 trabajadores, Riesgo I, II o III):</strong> Deben cumplir <strong>7 Estándares Mínimos</strong> (asignación responsable SG-SST, afiliación SSSI, capacitación, plan anual, evaluaciones médicas, identificación de peligros IPER y medidas de prevención y control).<br/>
+        • <strong>Artículos 9 y 10 (11 a 50 trabajadores, Riesgo I, II o III):</strong> Deben cumplir <strong>21 Estándares Mínimos</strong> (incluyendo recursos, COPASST, Comité de Convivencia Laboral, política SST, archivo documental, diagnóstico sociodemográfico/salud, medicina preventiva, reporte e investigación de ATEL, mantenimiento, EPP, plan de emergencias, brigada y revisión por la alta dirección).<br/>
+        • <strong>Artículos 16 y 17 (> 50 trabajadores en cualquier riesgo, o ≤ 50 en Riesgo IV o V):</strong> Deben cumplir la totalidad de los <strong>60 Estándares Mínimos</strong> del ciclo PHVA.<br/>
+        <em>Aplicación a AndesCore Soluciones Digitales S.A.S.:</em> Al tener <strong>48 trabajadores</strong> y clasificación en <strong>Riesgo I</strong>, se ubica en el segundo grupo (<strong>Artículos 9 y 10</strong>) y debe cumplir obligatoriamente los <strong>21 Estándares Mínimos</strong>.`
+      }
+    ];
+
+    const lawAccordionList = document.getElementById('lawAccordionList');
+    const lawSearchInput = document.getElementById('lawSearchInput');
+
+    function renderLawItems() {
+      const q = lawSearchInput.value.trim().toLowerCase();
+      const filtered = LEGISLATION_ITEMS.filter((item) => {
+        return !q ||
+          item.pregunta.toLowerCase().includes(q) ||
+          item.respuesta.toLowerCase().includes(q) ||
+          item.norma.toLowerCase().includes(q) ||
+          String(item.num) === q;
+      });
+
+      lawAccordionList.innerHTML = filtered.map((item, idx) => `
+        <details ${idx === 0 ? 'open' : ''} class="law-detail group rounded-2xl border border-slate-200 bg-slate-50/60 overflow-hidden">
+          <summary class="flex items-center justify-between gap-4 p-4 cursor-pointer list-none hover:bg-slate-100/80 transition">
+            <div class="flex items-start gap-3">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-navy-900 text-white font-bold text-xs shrink-0 mt-0.5">
+                ${item.num}
+              </span>
+              <div>
+                <h3 class="font-bold text-sm text-navy-900">${item.pregunta}</h3>
+                <span class="inline-block mt-1 text-[11px] font-semibold text-emeraldbrand-700">${item.norma}</span>
+              </div>
+            </div>
+            <span class="text-slate-400 group-open:rotate-180 transition-transform text-xs font-bold shrink-0">▼</span>
+          </summary>
+          <div class="px-5 pb-5 pt-2 bg-white border-t border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2">
+            ${item.respuesta}
+          </div>
+        </details>
+      `).join('');
+    }
+
+    lawSearchInput.addEventListener('input', renderLawItems);
+    document.getElementById('expandAllLawBtn').addEventListener('click', () => {
+      document.querySelectorAll('.law-detail').forEach((d) => d.setAttribute('open', ''));
+    });
+    document.getElementById('collapseAllLawBtn').addEventListener('click', () => {
+      document.querySelectorAll('.law-detail').forEach((d) => d.removeAttribute('open'));
+    });
+    renderLawItems();
+
+    // 7. ACTIVIDAD 4: 5 PORQUÉS INTERACTIVOS
+    const FIVE_WHYS = [
+      {
+        step: 1,
+        q: "¿Por qué se lesionó el dedo medio derecho del técnico?",
+        a: "Porque la punta de su dedo entró en contacto directo con las aspas de un ventilador industrial girando a alta velocidad dentro del rack."
+      },
+      {
+        step: 2,
+        q: "¿Por qué el dedo logró entrar en contacto con las aspas del ventilador?",
+        a: "Porque el módulo de enfriamiento no tenía instalada su rejilla protectora y el equipo permanecía encendido durante la revisión."
+      },
+      {
+        step: 3,
+        q: "¿Por qué se revisó el ventilador con el servidor encendido y sin rejilla?",
+        a: "Porque el técnico omitió el apagado de la unidad y no aplicó el procedimiento de bloqueo y etiquetado eléctrico (LOTO) antes de abrir el compartimento."
+      },
+      {
+        step: 4,
+        q: "¿Por qué no aplicó LOTO ni se había corregido previamente la falta de rejilla protectora?",
+        a: "Porque no se exigía una lista de verificación previa obligatoria antes de intervenir racks y las inspecciones previas no revisaban el estado de las guardas internas."
+      },
+      {
+        step: 5,
+        q: "¿Por qué faltaba esa verificación y control estándar? (CAUSA RAÍZ)",
+        a: "Porque el SG-SST y el área de Infraestructura TI de AndesCore no habían estandarizado ni auditado un Procedimiento Operativo Seguro (POE) de mantenimiento de racks con LOTO obligatorio y revisión periódica de guardas."
+      }
+    ];
+
+    let visibleWhys = 2;
+    const fiveWhysContainer = document.getElementById('fiveWhysContainer');
+
+    function renderWhys() {
+      fiveWhysContainer.innerHTML = FIVE_WHYS.map((w, index) => {
+        const isShown = index < visibleWhys;
+        const isRoot = index === 4;
+        return `
+          <div class="p-4 rounded-xl border transition-all ${
+            isShown
+              ? isRoot
+                ? 'bg-emeraldbrand-50 border-emeraldbrand-700 shadow-sm'
+                : 'bg-slate-50 border-slate-300'
+              : 'bg-slate-100/50 border-dashed border-slate-200 opacity-50'
+          }">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold ${isRoot ? 'text-emeraldbrand-700' : 'text-navy-800'}">
+                PORQUÉ #${w.step}: ${w.q}
+              </span>
+              ${isRoot ? '<span class="px-2 py-0.5 rounded bg-emeraldbrand-700 text-white text-[10px] font-bold">CAUSA RAÍZ</span>' : ''}
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1.5">
+              ${isShown ? w.a : 'Haz clic en "Siguiente Porqué" para revelar este nivel de análisis...'}
+            </p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('whyNextBtn').addEventListener('click', () => {
+      if (visibleWhys < 5) {
+        visibleWhys++;
+        renderWhys();
+      }
+    });
+    document.getElementById('whyPrevBtn').addEventListener('click', () => {
+      if (visibleWhys > 1) {
+        visibleWhys--;
+        renderWhys();
+      }
+    });
+    document.getElementById('whyAllBtn').addEventListener('click', () => {
+      visibleWhys = 5;
+      renderWhys();
+    });
+    renderWhys();
+
+    // 8. ACTIVIDAD 5: SIMULADOR DEL GUION REMOTION
+    const REMOTION_SCENES = [
+      {
+        num: 1,
+        tiempo: "0:00 – 0:12",
+        frames: "Frames 0 – 360 (12 s)",
+        titulo: "Escena 1: Apertura, Caso 18 y Marco Normativo",
+        visual: "Título animado: 'Investigación de Accidente Laboral — Caso 18' · AndesCore Soluciones Digitales S.A.S. · Contador animado: Plazo máximo de investigación = 15 días (Resolución 1401 de 2007).",
+        narracion: "«En AndesCore analizamos el Caso 18 bajo la Resolución 1401 de 2007, que exige investigar los accidentes laborales en máximo quince días para descubrir sus causas raíz y evitar su repetición.»",
+        componentes: "<Sequence from={0} durationInFrames={360}> · spring() · interpolate(frame, [20, 120], [0, 15])"
+      },
+      {
+        num: 2,
+        tiempo: "0:12 – 0:24",
+        frames: "Frames 360 – 720 (12 s)",
+        titulo: "Escena 2: Relato de los Hechos y Lesión",
+        visual: "Línea de tiempo secuencial de 3 hitos: 1) Ruido inusual en enfriamiento del rack; 2) Revisión sin apagar ni aplicar LOTO y sin rejilla protectora; 3) Laceración profunda en punta del dedo medio.",
+        narracion: "«Al revisar un ruido inusual en el rack sin apagar el equipo ni aplicar bloqueo y etiquetado LOTO, el técnico acercó los dedos al ventilador de alta velocidad sin rejilla y sufrió una laceración profunda en el dedo medio.»",
+        componentes: "<Sequence from={360} durationInFrames={360}> · Tarjetas secuenciales con interpolate()"
+      },
+      {
+        num: 3,
+        tiempo: "0:24 – 0:42",
+        frames: "Frames 720 – 1260 (18 s)",
+        titulo: "Escena 3: Causas Inmediatas vs. Causas Básicas",
+        visual: "Comparativa en dos columnas: Causas Inmediatas (Acto: intervenir sin LOTO; Condición: ventilador sin rejilla) frente a Causas Básicas (Factores personales y factores del trabajo).",
+        narracion: "«Separamos causas inmediatas, como intervenir sin LOTO y sin rejilla protectora, de las causas básicas, como la falta de procedimiento estándar e inspección previa de guardas en el trabajo.»",
+        componentes: "<Sequence from={720} durationInFrames={540}> · Grid comparativo animado"
+      },
+      {
+        num: 4,
+        tiempo: "0:42 – 0:54",
+        frames: "Frames 1260 – 1620 (12 s)",
+        titulo: "Escena 4: Análisis de los 5 Porqués",
+        visual: "Cadena vertical de 5 nodos numerados (1º a 5º ¿Por qué?) iluminándose progresivamente hasta destacar la causa raíz: falta de POE estandarizado con LOTO y revisión de guardas.",
+        narracion: "«Con los cinco porqués vemos que la raíz fue no tener estandarizado el bloqueo LOTO ni la revisión periódica de guardas antes de intervenir racks.»",
+        componentes: "<Sequence from={1260} durationInFrames={360}> · Revelado escalonado de 5 nodos"
+      },
+      {
+        num: 5,
+        tiempo: "0:54 – 1:05",
+        frames: "Frames 1620 – 1950 (11 s)",
+        titulo: "Escena 5: Jerarquía de Controles y Cierre",
+        visual: "Escalera de Jerarquía de Controles (Eliminación/Ingeniería: rejillas protectoras; Sustitución: módulos encapsulados; Administrativo: LOTO obligatorio y capacitación; EPP) + cierre institucional.",
+        narracion: "«Finalmente aplicamos la jerarquía de controles: instalar rejillas protectoras, exigir bloqueo LOTO, capacitar al equipo y reforzar la cultura preventiva en AndesCore.»",
+        componentes: "<Sequence from={1620} durationInFrames={330}> · Cierre institucional"
+      }
+    ];
+
+    let currentSceneIdx = 0;
+    let remotionTimer = null;
+    const remotionViewport = document.getElementById('remotionViewport');
+    const remotionSceneBtns = document.querySelectorAll('.remotion-scene-btn');
+
+    function renderRemotionScene(idx) {
+      currentSceneIdx = idx;
+      const sc = REMOTION_SCENES[idx];
+
+      remotionSceneBtns.forEach((btn, i) => {
+        if (i === idx) {
+          btn.classList.add('active', 'bg-navy-800', 'border-blue-400');
+          btn.classList.remove('bg-white/5', 'border-white/10');
+        } else {
+          btn.classList.remove('active', 'bg-navy-800', 'border-blue-400');
+          btn.classList.add('bg-white/5', 'border-white/10');
+        }
+      });
+
+      remotionViewport.innerHTML = `
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-teal-300 font-mono mb-3">
+            <span>Composición: Caso18Video · 1920x1080 @ 30fps</span>
+            <span>${sc.tiempo} · ${sc.frames}</span>
+          </div>
+          <h4 class="text-xl sm:text-2xl font-extrabold text-white mb-4">${sc.titulo}</h4>
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10 mb-4">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-300 block mb-1">Qué se muestra en pantalla</span>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${sc.visual}</p>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-400/30">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-300 block mb-1">Narración (Voz en off)</span>
+            <p class="text-xs sm:text-sm text-white italic leading-relaxed">${sc.narracion}</p>
+          </div>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 font-mono">
+          <span>API Remotion: ${sc.componentes}</span>
+          <span>Escena ${sc.num} de 5</span>
+        </div>
+      `;
+    }
+
+    remotionSceneBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        clearInterval(remotionTimer);
+        remotionTimer = null;
+        renderRemotionScene(Number(btn.dataset.scene));
+      });
+    });
+
+    document.getElementById('remotionPlayBtn').addEventListener('click', () => {
+      clearInterval(remotionTimer);
+      renderRemotionScene(0);
+      let step = 0;
+      remotionTimer = setInterval(() => {
+        step++;
+        if (step >= REMOTION_SCENES.length) {
+          clearInterval(remotionTimer);
+          remotionTimer = null;
+        } else {
+          renderRemotionScene(step);
+        }
+      }, 4500);
+    });
+
+    document.getElementById('remotionStopBtn').addEventListener('click', () => {
+      clearInterval(remotionTimer);
+      remotionTimer = null;
+    });
+
+    renderRemotionScene(0);
+  </script>
 </body>
 </html>
