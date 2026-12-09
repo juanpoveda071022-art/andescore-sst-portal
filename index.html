@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AndesCore SST | Matriz de Peligros, Pausas Activas y Glosario TI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <span class="badge">SENA · Ficha 3458816 · ADSO</span>
+        <h1>AndesCore Soluciones Digitales S.A.S. — Portal SST</h1>
+        <p class="subtitle">Matriz IPER Interactiva · Pausas Activas · Temporizador 20-20-20 · Galería Antes/Después · Glosario SST</p>
+      </div>
+      <div class="timer-pill" id="headerTimer">
+        <span>20-20-20:</span>
+        <strong id="miniTimerDisplay">20:00</strong>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-nav">
+    <div class="container tabs-list" role="tablist">
+      <button class="tab-btn active" data-tab="matriz" role="tab">1. Matriz de Peligros (IPER)</button>
+      <button class="tab-btn" data-tab="pausas" role="tab">2. Pausas Activas</button>
+      <button class="tab-btn" data-tab="fatiga" role="tab">3. Temporizador de Fatiga</button>
+      <button class="tab-btn" data-tab="galeria" role="tab">4. Galería Antes / Después (20)</button>
+      <button class="tab-btn" data-tab="glosario" role="tab">5. Glosario SST (30)</button>
+    </div>
+  </nav>
+
+  <main class="container main-content">
+    <!-- MÓDULO 1: MATRIZ DE PELIGROS -->
+    <section id="tab-matriz" class="tab-panel active">
+      <div class="panel-header">
+        <h2>Matriz de Peligros y Valoración de Riesgos (GTC 45)</h2>
+        <p>Filtra los peligros operativos de AndesCore Soluciones Digitales S.A.S. por nivel de riesgo, área o clasificación GTC 45.</p>
+      </div>
+
+      <div class="filters-grid">
+        <div class="filter-group">
+          <label for="filterRiesgo">Nivel de riesgo</label>
+          <select id="filterRiesgo">
+            <option value="ALL">Todos los niveles</option>
+            <option value="Crítico">Crítico</option>
+            <option value="Alto">Alto</option>
+            <option value="Medio">Medio</option>
+            <option value="Bajo">Bajo</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filterArea">Área operativa</label>
+          <select id="filterArea">
+            <option value="ALL">Todas las áreas</option>
+            <option value="Estaciones de desarrollo">Estaciones de desarrollo</option>
+            <option value="Sala de servidores y racks">Sala de servidores y racks</option>
+            <option value="Soporte técnico">Soporte técnico</option>
+            <option value="Teletrabajo">Teletrabajo</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filterClasificacion">Clasificación GTC 45</label>
+          <select id="filterClasificacion">
+            <option value="ALL">Todas las clasificaciones</option>
+            <option value="Biomecánico">Biomecánico</option>
+            <option value="Físico">Físico</option>
+            <option value="Psicosocial">Psicosocial</option>
+            <option value="Condiciones de seguridad">Condiciones de seguridad</option>
+            <option value="Químico">Químico</option>
+            <option value="Biológico">Biológico</option>
+            <option value="Fenómenos naturales">Fenómenos naturales</option>
+          </select>
+        </div>
+        <div class="filter-group filter-actions">
+          <button id="btnResetFilters" class="btn btn-secondary">Limpiar filtros</button>
+        </div>
+      </div>
+
+      <div class="stats-bar" id="matrizStats"></div>
+
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Área</th>
+              <th>Clasificación GTC 45</th>
+              <th>Peligro / Descripción</th>
+              <th>Efectos Posibles</th>
+              <th>Riesgo</th>
+              <th>Controles SST</th>
+            </tr>
+          </thead>
+          <tbody id="matrizBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MÓDULO 2: PAUSAS ACTIVAS -->
+    <section id="tab-pausas" class="tab-panel">
+      <div class="panel-header">
+        <h2>Módulo de Pausas Activas Guiadas para Desarrolladores</h2>
+        <p>Rutinas breves (3 a 5 minutos) enfocadas en manos/muñecas, tronco/columna y descanso visual.</p>
+      </div>
+
+      <div class="routine-selector">
+        <button class="btn btn-primary routine-btn active" data-routine="manos">Manos y Muñecas</button>
+        <button class="btn btn-secondary routine-btn" data-routine="tronco">Tronco y Columna</button>
+        <button class="btn btn-secondary routine-btn" data-routine="vista">Descanso Visual</button>
+      </div>
+
+      <div class="routine-card" id="routineContainer"></div>
+    </section>
+
+    <!-- MÓDULO 3: TEMPORIZADOR DE FATIGA -->
+    <section id="tab-fatiga" class="tab-panel">
+      <div class="panel-header">
+        <h2>Temporizador de Fatiga y Regla 20-20-20</h2>
+        <p>Cada 20 minutos mirando pantalla, aparta la vista a un punto a 20 pies (~6 metros) durante al menos 20 segundos, y programa descansos activos.</p>
+      </div>
+
+      <div class="timer-grid">
+        <div class="timer-box">
+          <h3>Ciclo Visual 20-20-20</h3>
+          <div class="clock-display" id="timer20Display">20:00</div>
+          <p class="timer-status" id="timer20Status">Listo para iniciar ciclo de concentración visual.</p>
+          <div class="timer-controls">
+            <button class="btn btn-primary" id="btn20Start">Iniciar</button>
+            <button class="btn btn-secondary" id="btn20Pause">Pausar</button>
+            <button class="btn btn-secondary" id="btn20Reset">Reiniciar</button>
+          </div>
+        </div>
+
+        <div class="timer-box">
+          <h3>Pausa Activa Física (5 min)</h3>
+          <div class="clock-display" id="timerBreakDisplay">05:00</div>
+          <p class="timer-status" id="timerBreakStatus">Ideal tras 90–120 minutos de codificación o revisión.</p>
+          <div class="timer-controls">
+            <button class="btn btn-primary" id="btnBreakStart">Iniciar Pausa</button>
+            <button class="btn btn-secondary" id="btnBreakPause">Pausar</button>
+            <button class="btn btn-secondary" id="btnBreakReset">Reiniciar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert-banner" id="fatigueAlert" hidden></div>
+    </section>
+
+    <!-- MÓDULO 4: GALERÍA INTERACTIVA ANTES / DESPUÉS (20 CASOS) -->
+    <section id="tab-galeria" class="tab-panel">
+      <div class="panel-header">
+        <h2>Galería Interactiva Antes / Después (Actividad 6 — 20 Registros)</h2>
+        <p>Explora los 20 escenarios de intervención en estaciones de desarrollo, sala de racks, soporte técnico y teletrabajo.</p>
+      </div>
+
+      <div class="filters-grid">
+        <div class="filter-group">
+          <label for="filterGalleryArea">Filtrar por área</label>
+          <select id="filterGalleryArea">
+            <option value="ALL">Todas las áreas</option>
+            <option value="Estaciones de desarrollo">Estaciones de desarrollo</option>
+            <option value="Sala de servidores y racks">Sala de servidores y racks</option>
+            <option value="Soporte técnico">Soporte técnico</option>
+            <option value="Teletrabajo">Teletrabajo</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- MÓDULO 5: BUSCADOR EN VIVO DEL GLOSARIO (30 TÉRMINOS) -->
+    <section id="tab-glosario" class="tab-panel">
+      <div class="panel-header">
+        <h2>Buscador en Vivo del Glosario SST (30 Términos — Actividad 2)</h2>
+        <p>Busca por palabra clave, categoría o situación en AndesCore Soluciones Digitales S.A.S.</p>
+      </div>
+
+      <div class="search-box-row">
+        <input type="search" id="glossarySearch" class="search-input" placeholder="Ej.: ergonómico, LOTO, túnel carpiano, COPASST, psicosocial..." />
+        <select id="glossaryCategory" class="search-select">
+          <option value="ALL">Todas las categorías</option>
+        </select>
+      </div>
+
+      <div class="stats-bar" id="glossaryCount"></div>
+      <div class="glossary-grid" id="glossaryGrid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Aprendiz: Juan David Poveda · Ficha 3458816 Análisis y Desarrollo de Software · Instructora: Diana Constanza Perdomo · SENA Ibagué - Tolima (2026)</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
