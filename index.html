@@ -4,9 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AndesCore Soluciones Digitales S.A.S. | Portal Corporativo SG-SST</title>
-  
+
   <script src="https://cdn.tailwindcss.com"></script>
-  
+
+  <!-- Three.js & OrbitControls (r128) para Actividad 8 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -38,7 +42,7 @@
     body {
       font-family: 'Inter', system-ui, sans-serif;
     }
-    
+
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -53,11 +57,44 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #94a3b8;
     }
+
+    #panel-actividad8 .act8-visor-shell {
+      position: relative;
+      width: 100%;
+      height: 760px;
+      min-height: 620px;
+      max-height: 85vh;
+      overflow: hidden;
+      border-radius: 1.25rem;
+      background-color: #0f172a;
+    }
+    #panel-actividad8 #canvas-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+    #panel-actividad8 canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      outline: none;
+    }
+    #panel-actividad8 .hotspot-label {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      pointer-events: auto;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+      z-index: 15;
+    }
+    #panel-actividad8 .hotspot-label:hover {
+      transform: translate(-50%, -108%) scale(1.06);
+      z-index: 25;
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-emeraldbrand-700 selection:text-white">
 
-  
   <div class="bg-navy-900 text-slate-300 text-xs py-2 border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
@@ -72,11 +109,9 @@
     </div>
   </div>
 
-  
   <header class="bg-white/95 backdrop-blur sticky top-0 z-40 border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3.5 gap-3">
-        
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navy-900 via-navy-800 to-emeraldbrand-700 flex items-center justify-center text-white font-extrabold text-lg shadow-sm shrink-0">
             AC
@@ -92,7 +127,6 @@
           </div>
         </div>
 
-        
         <div class="flex items-center justify-between md:justify-end gap-3 bg-slate-100 px-3.5 py-2 rounded-xl border border-slate-200">
           <div class="flex items-center gap-2 text-xs">
             <svg class="w-4 h-4 text-emeraldbrand-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -107,7 +141,6 @@
         </div>
       </div>
 
-      
       <nav aria-label="Secciones del portal SG-SST" class="flex gap-1.5 overflow-x-auto pb-2.5 pt-1">
         <button data-tab="inicio" class="nav-tab active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-navy-900 text-white shadow-sm">
           1. Inicio / Perfil Corporativo
@@ -124,16 +157,16 @@
         <button data-tab="actividad45" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:bg-slate-100 hover:text-navy-900">
           5. Act. 4 y 5: Caso 18 & Remotion
         </button>
+        <button data-tab="actividad8" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:bg-slate-100 hover:text-navy-900">
+          6. Act. 8: Visor 3D SG-SST
+        </button>
       </nav>
     </div>
   </header>
 
-  
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
-    
     <section id="panel-inicio" class="tab-panel space-y-8">
-      
       <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-900 via-navy-800 to-emeraldbrand-700 text-white p-6 sm:p-10 shadow-lg">
         <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-7 space-y-4">
@@ -156,7 +189,6 @@
             </div>
           </div>
 
-          
           <div class="lg:col-span-5 grid grid-cols-2 gap-3.5">
             <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-4">
               <p class="text-xs text-teal-200 font-medium">Plantilla Total</p>
@@ -182,9 +214,7 @@
         </div>
       </div>
 
-      
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Distribución del Talento Humano -->
         <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
           <div class="flex items-center justify-between mb-4">
             <div>
@@ -247,7 +277,6 @@
           </div>
         </div>
 
-        
         <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
           <div>
             <h2 class="text-lg font-bold text-navy-900 mb-1">Cumplimiento Normativo SG-SST</h2>
@@ -290,7 +319,6 @@
         </div>
       </div>
 
-      
       <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
         <div class="mb-5">
           <h2 class="text-lg font-bold text-navy-900">Áreas Operativas de AndesCore S.A.S.</h2>
@@ -323,13 +351,10 @@
           </button>
         </div>
 
-        <div id="areaDetailBox" class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
-          
-        </div>
+        <div id="areaDetailBox" class="p-5 rounded-2xl bg-slate-50 border border-slate-200"></div>
       </div>
     </section>
 
-    
     <section id="panel-actividad1" class="tab-panel hidden space-y-8">
       <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
@@ -354,14 +379,10 @@
           </div>
         </div>
 
-        <div id="hazardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          
-        </div>
+        <div id="hazardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
 
-      
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        
         <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-emeraldbrand-700">Gestión Ambiental TI</span>
@@ -398,7 +419,6 @@
           </div>
         </div>
 
-        
         <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-navy-800">Innovación Preventiva</span>
@@ -442,7 +462,6 @@
       </div>
     </section>
 
-   
     <section id="panel-actividad2" class="tab-panel hidden space-y-6">
       <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
@@ -460,7 +479,6 @@
           </div>
         </div>
 
-        
         <div class="grid grid-cols-1 md:grid-cols-12 gap-3 mb-6">
           <div class="md:col-span-7 relative">
             <input
@@ -487,14 +505,10 @@
           </div>
         </div>
 
-        
-        <div id="glossaryCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <!-- Rendered dynamically via JS -->
-        </div>
+        <div id="glossaryCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
     </section>
 
-    
     <section id="panel-actividad3" class="tab-panel hidden space-y-6">
       <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
@@ -517,7 +531,6 @@
           </div>
         </div>
 
-        
         <div class="mb-6 relative">
           <input
             type="search"
@@ -530,15 +543,11 @@
           </svg>
         </div>
 
-        <div id="lawAccordionList" class="space-y-3">
-          
-        </div>
+        <div id="lawAccordionList" class="space-y-3"></div>
       </div>
     </section>
 
-   
     <section id="panel-actividad45" class="tab-panel hidden space-y-8">
-      
       <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
@@ -559,7 +568,6 @@
           </span>
         </div>
 
-       
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-5">
           <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
             <p class="text-[11px] font-bold uppercase text-slate-500">Fecha y Hora del Evento</p>
@@ -583,7 +591,6 @@
           </div>
         </div>
 
-        <!-- Relato de los Hechos -->
         <div class="p-4 rounded-xl bg-slate-50 border-l-4 border-navy-800">
           <h3 class="text-sm font-bold text-navy-900 mb-1">Relato Objetivo de los Hechos</h3>
           <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
@@ -592,7 +599,6 @@
         </div>
       </div>
 
-      <!-- Causas Inmediatas vs Causas Básicas -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="bg-white rounded-2xl border border-red-200 p-6 shadow-sm">
           <div class="flex items-center gap-2 mb-4">
@@ -637,7 +643,6 @@
         </div>
       </div>
 
-      <!-- Diagrama Interactivo de los 5 Porqués -->
       <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
           <div>
@@ -651,12 +656,9 @@
           </div>
         </div>
 
-        <div id="fiveWhysContainer" class="space-y-3">
-          <!-- Rendered dynamically via JS -->
-        </div>
+        <div id="fiveWhysContainer" class="space-y-3"></div>
       </div>
 
-      <!-- Plan de Acción: Jerarquía de Controles -->
       <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
         <div class="mb-4">
           <h3 class="text-lg font-bold text-navy-900">Plan de Acción Correctivo y Preventivo (Jerarquía de Controles)</h3>
@@ -709,7 +711,6 @@
         </div>
       </div>
 
-      <!-- Reproductor / Simulador Interactivo del Guion en Remotion (Actividad 5) -->
       <div class="bg-navy-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
           <div>
@@ -732,7 +733,6 @@
           </div>
         </div>
 
-        <!-- Scene Selector Pills -->
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-5" id="remotionSceneTabs">
           <button data-scene="0" class="remotion-scene-btn active p-2.5 rounded-xl bg-navy-800 border border-blue-400 text-left transition cursor-pointer">
             <div class="text-[11px] font-bold text-teal-300">Escena 1 · 0:00-0:12</div>
@@ -756,23 +756,127 @@
           </button>
         </div>
 
-        <!-- Simulated 16:9 Canvas Viewport -->
-        <div id="remotionViewport" class="rounded-2xl bg-slate-950 border border-slate-700 p-6 sm:p-8 min-h-[270px] flex flex-col justify-between transition-all">
-          <!-- Rendered dynamically via JS -->
+        <div id="remotionViewport" class="rounded-2xl bg-slate-950 border border-slate-700 p-6 sm:p-8 min-h-[270px] flex flex-col justify-between transition-all"></div>
+      </div>
+    </section>
+
+    <!-- ACTIVIDAD 8: VISOR 3D INTERACTIVO SG-SST -->
+    <section id="panel-actividad8" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-emeraldbrand-50 text-emeraldbrand-700 border border-teal-200 mb-1.5">
+              Actividad 8 · NTC 1461 y SG-SST
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900">
+              Plano 3D, Rutas de Evacuación y Entorno TI Ideal
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              Maqueta 3D interactiva con 10 vistas de cámara, etiquetas SG-SST, ficha técnica y captura de render PNG.
+            </p>
+          </div>
+          <span class="px-3 py-1.5 rounded-xl bg-navy-900 text-white text-xs font-bold">
+            AndesCore Soluciones Digitales S.A.S.
+          </span>
+        </div>
+
+        <div class="act8-visor-shell">
+          <div id="canvas-container">
+            <div id="hotspots-layer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+            <div class="absolute top-3 left-3 right-3 z-30 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+              <div class="pointer-events-auto bg-navy-900/90 backdrop-blur-md text-white px-4 py-2.5 rounded-2xl border border-slate-700/80 shadow-xl flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-navy-800 to-emeraldbrand-600 flex items-center justify-center font-extrabold text-sm shadow-inner shrink-0">
+                  AC
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h3 class="font-extrabold text-xs sm:text-sm tracking-tight">AndesCore Soluciones Digitales S.A.S.</h3>
+                    <span class="hidden sm:inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                      Maqueta 3D · NTC 1461
+                    </span>
+                  </div>
+                  <p class="text-[11px] text-slate-300">Actividad 8 · Plano 3D, Rutas de Evacuación y Entorno TI Ideal</p>
+                </div>
+              </div>
+
+              <div class="pointer-events-auto flex flex-wrap items-center gap-2">
+                <button id="toggleHotspotsBtn" class="px-3 py-2 rounded-xl bg-white/95 hover:bg-white text-navy-900 text-xs font-bold shadow-lg border border-slate-200 transition cursor-pointer flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  <span>Etiquetas SST: ON</span>
+                </button>
+
+                <button id="toggleAutoRotateBtn" class="px-3 py-2 rounded-xl bg-white/95 hover:bg-white text-navy-900 text-xs font-bold shadow-lg border border-slate-200 transition cursor-pointer">
+                  ↻ Auto-Rotar: OFF
+                </button>
+
+                <button id="captureRenderBtn" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 text-xs font-extrabold shadow-lg transition cursor-pointer flex items-center gap-1.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  <span>Capturar Render PNG</span>
+                </button>
+
+                <button id="toggleDrawerBtn" class="px-3 py-2 rounded-xl bg-navy-900/90 hover:bg-navy-800 text-white text-xs font-bold shadow-lg border border-slate-700 transition cursor-pointer">
+                  Ficha Técnica
+                </button>
+              </div>
+            </div>
+
+            <div class="hidden md:flex items-center gap-3 absolute top-20 left-3 z-20 bg-navy-900/80 backdrop-blur-md text-slate-200 px-3.5 py-1.5 rounded-xl border border-slate-700/70 text-[11px] pointer-events-none shadow-md">
+              <span><strong class="text-teal-300">Clic Izq / 1 Dedo:</strong> Rotar 360°</span>
+              <span class="text-slate-600">|</span>
+              <span><strong class="text-teal-300">Rueda / Pellizco:</strong> Zoom</span>
+              <span class="text-slate-600">|</span>
+              <span><strong class="text-teal-300">Clic Der / 2 Dedos:</strong> Desplazar</span>
+            </div>
+
+            <aside id="infoDrawer" class="absolute top-20 right-3 bottom-28 z-30 w-80 sm:w-96 max-w-[calc(100vw-1.5rem)] bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden transition-transform duration-300 translate-x-[115%]">
+              <div class="px-4 py-3 bg-navy-900 text-white flex items-center justify-between">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-teal-300 block">Inspector SG-SST & NTC 1461</span>
+                  <h3 id="drawerTitle" class="text-sm font-extrabold">Ficha Técnica del Modelo 3D</h3>
+                </div>
+                <button id="closeDrawerBtn" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">
+                  ✕
+                </button>
+              </div>
+
+              <div id="drawerContent" class="p-4 overflow-y-auto space-y-3.5 text-xs text-slate-700 leading-relaxed flex-1"></div>
+            </aside>
+
+            <div id="toastNotification" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden bg-emerald-500 text-navy-950 font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-2xl border border-emerald-300">
+              Render PNG descargado correctamente
+            </div>
+
+            <div class="absolute bottom-3 left-3 right-3 z-30 pointer-events-none">
+              <div class="pointer-events-auto max-w-7xl mx-auto bg-navy-900/90 backdrop-blur-md rounded-2xl border border-slate-700/80 p-2.5 shadow-2xl">
+                <div class="flex items-center justify-between px-1.5 mb-1.5">
+                  <span class="text-[11px] font-bold text-teal-300 uppercase tracking-wider">
+                    10 Vistas / Ángulos de Render (Actividad 8)
+                  </span>
+                  <span id="activeCameraLabel" class="text-[11px] text-slate-300 font-medium truncate ml-2">
+                    Vista 01: Isométrica General
+                  </span>
+                </div>
+                <div id="cameraPresetsContainer" class="flex gap-1.5 overflow-x-auto pb-1"></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- INSTITUTIONAL FOOTER -->
   <footer class="bg-navy-900 text-slate-300 border-t border-slate-800 mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <p class="text-white font-bold text-sm">AndesCore Soluciones Digitales S.A.S. — Sistema de Gestión de la Seguridad y Salud en el Trabajo (SG-SST)</p>
           <p class="text-xs text-slate-400 mt-1">
-            Proyecto formativo integrador (Actividades 1, 2, 3, 4 y 5) · Desarrollo de Software y Prevención de Riesgos Laborales
+            Proyecto formativo integrador (Actividades 1, 2, 3, 4, 5 y 8) · Desarrollo de Software y Prevención de Riesgos Laborales
           </p>
         </div>
         <div class="text-xs text-slate-300 md:text-right space-y-0.5">
@@ -783,11 +887,7 @@
     </div>
   </footer>
 
-  <!-- ===================================================================== -->
-  <!-- APPLICATION LOGIC & STRUCTURED DATA                                   -->
-  <!-- ===================================================================== -->
   <script>
-    // 1. TAB NAVIGATION LOGIC
     const navTabs = document.querySelectorAll('.nav-tab');
     const tabPanels = document.querySelectorAll('.tab-panel');
 
@@ -807,13 +907,16 @@
       tabPanels.forEach((panel) => {
         panel.classList.toggle('hidden', panel.id !== `panel-${tabId}`);
       });
+
+      if (tabId === 'actividad8' && typeof window.mountActividad8Visor === 'function') {
+        setTimeout(() => window.mountActividad8Visor(), 30);
+      }
     }
 
     navTabs.forEach((btn) => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
-    // 2. HEADER 20-20-20 QUICK TIMER
     let navSeconds = 20 * 60;
     let navInterval = null;
     const navTimerDisplay = document.getElementById('navTimerDisplay');
@@ -848,7 +951,6 @@
       }
     });
 
-    // 3. OPERATIONAL AREAS INTERACTIVE DETAIL (SECTION 1)
     const AREAS_INFO = {
       desarrollo: {
         title: "Estaciones de Desarrollo y QA (30 colaboradores)",
@@ -913,7 +1015,6 @@
     });
     renderAreaDetail('desarrollo');
 
-    // 4. ACTIVIDAD 1: 7 GRUPOS DE PELIGROS LABORALES
     const HAZARDS_ACT1 = [
       {
         categoria: "Biológicos",
@@ -997,7 +1098,6 @@
     });
     renderHazards('ALL');
 
-    // 5. ACTIVIDAD 2: GLOSARIO DE 30 TÉRMINOS SST
     const GLOSSARY_TERMS = [
       { id: 1, termino: "Peligro", categoria: "Conceptos fundamentales SST", definicion: "Fuente, situación o acto con potencial de causar daño en la salud de los trabajadores, en los equipos o en las instalaciones de la organización (Decreto 1072 de 2015).", ejemplo: "En la sala de servidores de AndesCore Soluciones Digitales S.A.S., un cable de alimentación de un rack ubicado sobre el pasillo de tránsito sin canaleta protectora constituye un peligro locativo y eléctrico con potencial de generar caídas o descargas.", control: "Canalización inmediata del cableado, señalización de piso y auditoría semanal del cuarto técnico." },
       { id: 2, termino: "Riesgo", categoria: "Conceptos fundamentales SST", definicion: "Combinación de la probabilidad de que ocurra una o más exposiciones o eventos peligrosos y la severidad del daño que puede ser causada por estos.", ejemplo: "Un ingeniero de soporte de AndesCore tiene una alta probabilidad de sufrir fatiga visual y cefalea severa al trabajar 9 horas continuas frente a dos monitores con brillo excesivo y reflejos de ventana sin pausas.", control: "Instalación de persianas antirreflejo, calibración de brillo/contraste y pausas visuales cada 20 minutos." },
@@ -1036,7 +1136,6 @@
     const glossaryCardsGrid = document.getElementById('glossaryCardsGrid');
     const glossaryCounterBadge = document.getElementById('glossaryCounterBadge');
 
-    // Populate unique categories
     const uniqueCats = [...new Set(GLOSSARY_TERMS.map((t) => t.categoria))];
     uniqueCats.forEach((cat) => {
       const opt = document.createElement('option');
@@ -1106,7 +1205,6 @@
     });
     renderGlossary();
 
-    // 6. ACTIVIDAD 3: TALLER DE LEGISLACIÓN BÁSICA SST (20 PUNTOS)
     const LEGISLATION_ITEMS = [
       {
         num: 1,
@@ -1324,7 +1422,6 @@
     });
     renderLawItems();
 
-    // 7. ACTIVIDAD 4: 5 PORQUÉS INTERACTIVOS
     const FIVE_WHYS = [
       {
         step: 1,
@@ -1400,7 +1497,6 @@
     });
     renderWhys();
 
-    // 8. ACTIVIDAD 5: SIMULADOR DEL GUION REMOTION
     const REMOTION_SCENES = [
       {
         num: 1,
@@ -1520,6 +1616,1156 @@
     });
 
     renderRemotionScene(0);
+  </script>
+
+  <script>
+  (function() {
+    let act8Initialized = false;
+    let act8LoopRunning = false;
+
+    let scene, camera, renderer, controls;
+    let autoRotateEnabled = false;
+    let hotspotsVisible = true;
+    let currentViewIndex = 0;
+
+    let isTransitioning = false;
+    let transitionProgress = 0;
+    const camStartPos = new THREE.Vector3();
+    const camEndPos = new THREE.Vector3();
+    const targetStartPos = new THREE.Vector3();
+    const targetEndPos = new THREE.Vector3();
+
+    const hotspotItems = [];
+    const hotspotsLayer = document.getElementById('hotspots-layer');
+    const container = document.getElementById('canvas-container');
+
+    const CAMERA_VIEWS = [
+      {
+        id: 1,
+        short: "01. Isométrica General",
+        title: "Vista 01: Isométrica General de las Instalaciones",
+        pos: [24, 22, 24],
+        target: [0, 0.8, 0],
+        norma: "NTC 1461 · Res. 0312 de 2019",
+        details: "Vista isométrica tipo maqueta arquitectónica de AndesCore Soluciones Digitales S.A.S. Permite observar la integración entre el área abierta de desarrollo, recepción, sala de servidores, cafetería y punto de encuentro externo."
+      },
+      {
+        id: 2,
+        short: "02. Planta Superior",
+        title: "Vista 02: Plano General de Planta (Vista Ortogonal)",
+        pos: [0, 34, 0.5],
+        target: [0, 0, 0],
+        norma: "Plan de Emergencias · Distribución Locativa",
+        details: "Proyección superior que evidencia la continuidad de las rutas de evacuación verdes con bordes amarillos, ancho libre de pasillos (>1.20 m) y salidas de emergencia opuestas."
+      },
+      {
+        id: 3,
+        short: "03. Acceso y Recepción",
+        title: "Vista 03: Acceso Principal, Recepción y Control de Ingreso",
+        pos: [-11.5, 5.5, 16.5],
+        target: [-6.5, 1.5, 8.5],
+        norma: "NTC 1461 · Control de Visitantes",
+        details: "Vestíbulo principal con torniquetes de acceso, mostrador de recepción, plano general de evacuación en muro, botiquín de primeros auxilios y salida de emergencia principal."
+      },
+      {
+        id: 4,
+        short: "04. Puesto Ergonómico",
+        title: "Vista 04: Detalle del Puesto de Trabajo Ergonómico Ideal",
+        pos: [-3.5, 3.4, 4.8],
+        target: [-1.5, 1.1, 0.5],
+        norma: "Ergonomía TI · Prevención SVI y STC",
+        details: "Estación individual de desarrollo de software equipada con silla ergonómica regulable, soporte lumbar, doble monitor a la altura de los ojos, teclado/mouse externos y canalización aérea de cables."
+      },
+      {
+        id: 5,
+        short: "05. Rutas Evacuación",
+        title: "Vista 05: Pasillos y Rutas de Evacuación Demarcadas",
+        pos: [0.5, 7.5, 11.5],
+        target: [0.5, 0.5, -2.5],
+        norma: "NTC 1461 · Señalización Horizontal",
+        details: "Corredores principales demarcados en verde seguridad con franjas laterales amarillas y flechas blancas direccionales continuas libres de obstáculos hacia las salidas."
+      },
+      {
+        id: 6,
+        short: "06. Salidas Emergencia",
+        title: "Vista 06: Salidas de Emergencia Despejadas",
+        pos: [8.5, 4.8, -5.5],
+        target: [10.5, 1.8, -10.5],
+        norma: "NTC 1461 · Evacuación Segura",
+        details: "Puertas de salida de emergencia de apertura hacia el exterior con barra antipánico, letrero luminoso superior verde 'SALIDA DE EMERGENCIA' y área de aproximación despejada."
+      },
+      {
+        id: 7,
+        short: "07. Extintores CO2 y Botiquín",
+        title: "Vista 07: Extintores para Riesgo Eléctrico (CO2) y Botiquín",
+        pos: [4.2, 3.6, 5.2],
+        target: [2.2, 1.4, 1.5],
+        norma: "RETIE · NTC 2885 · Primeros Auxilios",
+        details: "Extintores de dióxido de carbono (CO2 / agente limpio) aptos para equipos energizados sin dejar residuo conductivo, señalizados a 1.50 m y con recuadro amarillo 'ÁREA LIBRE' en el piso."
+      },
+      {
+        id: 8,
+        short: "08. Sala Servidores, LOTO y RAEE",
+        title: "Vista 08: Sala de Servidores, Bloqueo LOTO y Acopio RAEE",
+        pos: [-3.2, 4.8, -3.5],
+        target: [-8.5, 1.5, -7.8],
+        norma: "Caso 18 · Res. 1401/2007 · Ley 1672/2013",
+        details: "Cuarto técnico climatizado con acceso restringido, señal de peligro eléctrico, estación de candados/tarjetas LOTO, racks con ventilación protegida y zona demarcada amarilla/negra para acopio RAEE."
+      },
+      {
+        id: 9,
+        short: "09. Punto Ecológico",
+        title: "Vista 09: Punto Ecológico y Área de Descanso/Bienestar",
+        pos: [4.5, 4.5, -1.0],
+        target: [9.5, 1.3, -4.5],
+        norma: "Res. 2184 de 2019 · Código de Colores",
+        details: "Zona de cafetería y descanso equipada con Punto Ecológico reglamentario: caneca Blanca (aprovechables), Verde (orgánicos), Negra (no aprovechables) y contenedor gris para RAEE menores/baterías."
+      },
+      {
+        id: 10,
+        short: "10. Punto de Encuentro",
+        title: "Vista 10: Punto de Encuentro Externo Seguro",
+        pos: [-16.5, 7.5, 18.5],
+        target: [-12.5, 1.2, 12.0],
+        norma: "NTC 1461 · Plan de Contingencias",
+        details: "Zona exterior segura ubicada fuera del radio de caída de vidrios o redes eléctricas, demarcada con círculo verde en pavimento y señal vertical reglamentaria 'PUNTO DE ENCUENTRO'."
+      }
+    ];
+
+    function createSignTexture(options) {
+      const {
+        width = 512,
+        height = 256,
+        bg = '#0f766e',
+        border = '#ffffff',
+        title = '',
+        subtitle = '',
+        icon = '',
+        textColor = '#ffffff'
+      } = options;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, width, height);
+
+      if (border) {
+        ctx.strokeStyle = border;
+        ctx.lineWidth = Math.max(6, width * 0.02);
+        ctx.strokeRect(8, 8, width - 16, height - 16);
+      }
+
+      ctx.fillStyle = textColor;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      if (icon) {
+        ctx.font = `bold ${Math.floor(height * 0.34)}px Inter, Arial, sans-serif`;
+        ctx.fillText(icon, width / 2, height * 0.30);
+        ctx.font = `800 ${Math.floor(height * 0.17)}px Inter, Arial, sans-serif`;
+        ctx.fillText(title, width / 2, height * 0.64);
+        if (subtitle) {
+          ctx.font = `600 ${Math.floor(height * 0.11)}px Inter, Arial, sans-serif`;
+          ctx.fillText(subtitle, width / 2, height * 0.84);
+        }
+      } else if (subtitle) {
+        ctx.font = `800 ${Math.floor(height * 0.24)}px Inter, Arial, sans-serif`;
+        ctx.fillText(title, width / 2, height * 0.38);
+        ctx.font = `600 ${Math.floor(height * 0.15)}px Inter, Arial, sans-serif`;
+        ctx.fillText(subtitle, width / 2, height * 0.70);
+      } else {
+        ctx.font = `800 ${Math.floor(height * 0.28)}px Inter, Arial, sans-serif`;
+        ctx.fillText(title, width / 2, height / 2);
+      }
+
+      const texture = new THREE.CanvasTexture(canvas);
+      texture.anisotropy = 4;
+      return texture;
+    }
+
+    function createHazardFloorTexture(labelText) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = 'rgba(250, 204, 21, 0.14)';
+      ctx.fillRect(0, 0, 512, 512);
+
+      ctx.save();
+      ctx.strokeStyle = '#eab308';
+      ctx.lineWidth = 36;
+      ctx.strokeRect(18, 18, 476, 476);
+
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 36;
+      ctx.setLineDash([28, 28]);
+      ctx.strokeRect(18, 18, 476, 476);
+      ctx.restore();
+
+      if (labelText) {
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '800 34px Inter, Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const lines = labelText.split('\n');
+        lines.forEach((line, idx) => {
+          const yOffset = (idx - (lines.length - 1) / 2) * 42;
+          ctx.fillText(line, 256, 256 + yOffset);
+        });
+      }
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.anisotropy = 4;
+      return tex;
+    }
+
+    function initScene() {
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color('#e2e8f0');
+      scene.fog = new THREE.Fog('#e2e8f0', 48, 95);
+
+      const width = container.clientWidth || window.innerWidth;
+      const height = container.clientHeight || window.innerHeight;
+
+      camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 200);
+      camera.position.set(...CAMERA_VIEWS[0].pos);
+
+      renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        preserveDrawingBuffer: true
+      });
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      container.insertBefore(renderer.domElement, hotspotsLayer);
+
+      controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.target.set(...CAMERA_VIEWS[0].target);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.maxPolarAngle = Math.PI / 2 - 0.03;
+      controls.minDistance = 2.5;
+      controls.maxDistance = 55;
+      controls.update();
+
+      controls.addEventListener('start', () => {
+        isTransitioning = false;
+      });
+
+      setupLights();
+      buildEnvironmentAndBuilding();
+      buildEvacuationRoutes();
+      buildWorkstations();
+      buildReceptionArea();
+      buildServerRoomLOTO();
+      buildCafeteriaAndEcoPoint();
+      buildSafetyEquipment();
+      buildExternalAssemblyPoint();
+      buildHotspotsUI();
+      buildCameraButtonsUI();
+
+      window.addEventListener('resize', onWindowResize);
+      setActiveCameraView(0, false);
+    }
+
+    function setupLights() {
+      const hemiLight = new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 0.78);
+      hemiLight.position.set(0, 30, 0);
+      scene.add(hemiLight);
+
+      const dirLight = new THREE.DirectionalLight(0xffffff, 0.75);
+      dirLight.position.set(22, 34, 18);
+      dirLight.castShadow = true;
+      dirLight.shadow.mapSize.width = 2048;
+      dirLight.shadow.mapSize.height = 2048;
+      dirLight.shadow.camera.near = 5;
+      dirLight.shadow.camera.far = 85;
+      const d = 24;
+      dirLight.shadow.camera.left = -d;
+      dirLight.shadow.camera.right = d;
+      dirLight.shadow.camera.top = d;
+      dirLight.shadow.camera.bottom = -d;
+      dirLight.shadow.bias = -0.0005;
+      scene.add(dirLight);
+
+      const fillLight = new THREE.DirectionalLight(0xe0f2fe, 0.25);
+      fillLight.position.set(-20, 15, -18);
+      scene.add(fillLight);
+    }
+
+    function addWall(w, h, d, x, y, z, color = 0xf8fafc) {
+      const geo = new THREE.BoxGeometry(w, h, d);
+      const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.75, metalness: 0.05 });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(x, y, z);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      scene.add(mesh);
+
+      const edges = new THREE.EdgesGeometry(geo);
+      const line = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: 0x94a3b8 }));
+      mesh.add(line);
+      return mesh;
+    }
+
+    function buildEnvironmentAndBuilding() {
+      const groundGeo = new THREE.PlaneGeometry(110, 110);
+      const groundMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.9 });
+      const ground = new THREE.Mesh(groundGeo, groundMat);
+      ground.rotation.x = -Math.PI / 2;
+      ground.position.y = -0.02;
+      ground.receiveShadow = true;
+      scene.add(ground);
+
+      const plazaGeo = new THREE.BoxGeometry(32, 0.12, 28);
+      const plazaMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.85 });
+      const plaza = new THREE.Mesh(plazaGeo, plazaMat);
+      plaza.position.set(-1, 0.04, 1);
+      plaza.receiveShadow = true;
+      scene.add(plaza);
+
+      const slabGeo = new THREE.BoxGeometry(26, 0.2, 22);
+      const slabMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.65 });
+      const slab = new THREE.Mesh(slabGeo, slabMat);
+      slab.position.set(0, 0.1, 0);
+      slab.receiveShadow = true;
+      scene.add(slab);
+
+      const hTall = 2.8;
+      const hLow = 1.15;
+      const t = 0.25;
+
+      addWall(20.5, hTall, t, -2.75, hTall / 2 + 0.2, -10.88);
+      addWall(1.5, hTall, t, 12.25, hTall / 2 + 0.2, -10.88);
+      addWall(t, hTall, 22, -12.88, hTall / 2 + 0.2, 0);
+      addWall(4.5, hLow, t, -10.75, hLow / 2 + 0.2, 10.88);
+      addWall(18.5, hLow, t, 3.75, hLow / 2 + 0.2, 10.88);
+      addWall(t, hLow, 22, 12.88, hLow / 2 + 0.2, 0);
+
+      addWall(t, hTall, 4.2, -4.5, hTall / 2 + 0.2, -8.9);
+      const glassMat = new THREE.MeshStandardMaterial({
+        color: 0xbae6fd,
+        transparent: true,
+        opacity: 0.35,
+        roughness: 0.15
+      });
+      const serverGlass = new THREE.Mesh(new THREE.BoxGeometry(5.8, 2.4, 0.1), glassMat);
+      serverGlass.position.set(-9.9, 1.4, -4.5);
+      scene.add(serverGlass);
+
+      addWall(t, hTall, 4.5, 4.5, hTall / 2 + 0.2, -8.75);
+      addWall(4.5, hTall, t, 6.75, hTall / 2 + 0.2, -3.5);
+
+      addWall(0.55, 3.2, 0.55, -2.2, 1.8, 2.2, 0xcbd5e1);
+      addWall(0.55, 3.2, 0.55, 2.2, 1.8, 2.2, 0xcbd5e1);
+
+      addWall(3.6, 2.6, 0.22, -9.8, 1.5, 6.4, 0xffffff);
+      const brandTex = createSignTexture({
+        width: 512,
+        height: 256,
+        bg: '#0f172a',
+        border: '#0d9488',
+        title: 'ANDESCORE',
+        subtitle: 'SOLUCIONES DIGITALES S.A.S.',
+        textColor: '#ffffff'
+      });
+      const brandSign = new THREE.Mesh(
+        new THREE.PlaneGeometry(3.1, 1.55),
+        new THREE.MeshBasicMaterial({ map: brandTex })
+      );
+      brandSign.position.set(-9.8, 1.75, 6.53);
+      scene.add(brandSign);
+    }
+
+    function addFloorRouteStrip(w, d, x, z, arrowDirection = null) {
+      const y = 0.215;
+      const yellowMat = new THREE.MeshBasicMaterial({ color: 0xeab308 });
+      const yellowMesh = new THREE.Mesh(new THREE.PlaneGeometry(w, d), yellowMat);
+      yellowMesh.rotation.x = -Math.PI / 2;
+      yellowMesh.position.set(x, y, z);
+      scene.add(yellowMesh);
+
+      const greenMat = new THREE.MeshBasicMaterial({ color: 0x16a34a });
+      const greenMesh = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.24, d - 0.24), greenMat);
+      greenMesh.rotation.x = -Math.PI / 2;
+      greenMesh.position.set(x, y + 0.003, z);
+      scene.add(greenMesh);
+
+      if (arrowDirection) {
+        const arrowTex = createSignTexture({
+          width: 256,
+          height: 256,
+          bg: '#16a34a',
+          border: null,
+          title: 'RUTA',
+          icon: arrowDirection,
+          textColor: '#ffffff'
+        });
+        const arrowPlane = new THREE.Mesh(
+          new THREE.PlaneGeometry(1.1, 1.1),
+          new THREE.MeshBasicMaterial({ map: arrowTex })
+        );
+        arrowPlane.rotation.x = -Math.PI / 2;
+        arrowPlane.position.set(x, y + 0.006, z);
+        scene.add(arrowPlane);
+      }
+    }
+
+    function buildEvacuationRoutes() {
+      addFloorRouteStrip(1.5, 16.5, 0.2, -1.8, '⬆');
+      addFloorRouteStrip(1.5, 1.5, 0.2, 4.2, '⬆');
+      addFloorRouteStrip(1.5, 1.5, 0.2, -6.5, '⬆');
+
+      addFloorRouteStrip(16.5, 1.5, 1.2, -2.5, '➡');
+      addFloorRouteStrip(1.5, 1.5, -4.5, -2.5, '➡');
+      addFloorRouteStrip(1.5, 1.5, 6.2, -2.5, '➡');
+
+      addFloorRouteStrip(1.5, 8.2, 10.5, -6.6, '⬆');
+
+      addFloorRouteStrip(1.5, 6.8, -7.0, 7.6, '⬇');
+      addFloorRouteStrip(7.5, 1.5, -3.4, 4.5, '⬅');
+    }
+
+    function createErgonomicDesk(x, z, rotY = 0) {
+      const group = new THREE.Group();
+      group.position.set(x, 0.2, z);
+      group.rotation.y = rotY;
+
+      const top = new THREE.Mesh(
+        new THREE.BoxGeometry(1.6, 0.06, 0.8),
+        new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.5 })
+      );
+      top.position.y = 0.74;
+      top.castShadow = true;
+      top.receiveShadow = true;
+      group.add(top);
+
+      const legMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.5, roughness: 0.4 });
+      [[-0.72, -0.32], [0.72, -0.32], [-0.72, 0.32], [0.72, 0.32]].forEach(([lx, lz]) => {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.74, 0.05), legMat);
+        leg.position.set(lx, 0.37, lz);
+        group.add(leg);
+      });
+
+      const divider = new THREE.Mesh(
+        new THREE.BoxGeometry(1.55, 0.35, 0.04),
+        new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.8 })
+      );
+      divider.position.set(0, 0.94, -0.36);
+      group.add(divider);
+
+      const screenMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.2 });
+      const glowMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+
+      [-0.36, 0.36].forEach((mx) => {
+        const stand = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.18, 0.06), legMat);
+        stand.position.set(mx, 0.86, -0.22);
+        group.add(stand);
+
+        const bezel = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.36, 0.03), screenMat);
+        bezel.position.set(mx, 1.06, -0.2);
+        bezel.castShadow = true;
+        group.add(bezel);
+
+        const display = new THREE.Mesh(new THREE.PlaneGeometry(0.58, 0.32), glowMat);
+        display.position.set(mx, 1.06, -0.184);
+        group.add(display);
+      });
+
+      const kb = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.02, 0.14), legMat);
+      kb.position.set(-0.08, 0.78, 0.12);
+      group.add(kb);
+
+      const mouse = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.025, 0.11), legMat);
+      mouse.position.set(0.28, 0.78, 0.12);
+      group.add(mouse);
+
+      const chairMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 });
+      const seat = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.07, 0.46), chairMat);
+      seat.position.set(0, 0.46, 0.55);
+      seat.castShadow = true;
+      group.add(seat);
+
+      const backrest = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.52, 0.06), chairMat);
+      backrest.position.set(0, 0.76, 0.76);
+      backrest.castShadow = true;
+      group.add(backrest);
+
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.42), legMat);
+      stem.position.set(0, 0.23, 0.55);
+      group.add(stem);
+
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.04, 5), legMat);
+      base.position.set(0, 0.04, 0.55);
+      group.add(base);
+
+      scene.add(group);
+    }
+
+    function buildWorkstations() {
+      createErgonomicDesk(-2.4, 0.2, 0);
+      createErgonomicDesk(-4.2, 0.2, 0);
+      createErgonomicDesk(-2.4, -1.0, Math.PI);
+      createErgonomicDesk(-4.2, -1.0, Math.PI);
+
+      createErgonomicDesk(3.2, 0.2, 0);
+      createErgonomicDesk(5.0, 0.2, 0);
+      createErgonomicDesk(3.2, -1.0, Math.PI);
+      createErgonomicDesk(5.0, -1.0, Math.PI);
+
+      createErgonomicDesk(3.2, 6.2, 0);
+      createErgonomicDesk(5.0, 6.2, 0);
+      createErgonomicDesk(3.2, 5.0, Math.PI);
+      createErgonomicDesk(5.0, 5.0, Math.PI);
+
+      const trayMat = new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.6, roughness: 0.4 });
+      const tray1 = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.06, 15), trayMat);
+      tray1.position.set(-3.2, 2.75, -1.5);
+      scene.add(tray1);
+
+      const tray2 = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.06, 15), trayMat);
+      tray2.position.set(4.1, 2.75, 1.5);
+      scene.add(tray2);
+    }
+
+    function buildReceptionArea() {
+      const counterBase = new THREE.Mesh(
+        new THREE.BoxGeometry(2.8, 1.05, 0.8),
+        new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4 })
+      );
+      counterBase.position.set(-10.2, 0.72, 8.2);
+      counterBase.castShadow = true;
+      scene.add(counterBase);
+
+      const counterAccent = new THREE.Mesh(
+        new THREE.BoxGeometry(2.85, 0.22, 0.85),
+        new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.5 })
+      );
+      counterAccent.position.set(-10.2, 1.25, 8.2);
+      scene.add(counterAccent);
+
+      const steelMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.75, roughness: 0.25 });
+      [-8.2, -6.8, -5.4].forEach((tx) => {
+        const body = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.95, 1.2), steelMat);
+        body.position.set(tx, 0.67, 8.4);
+        body.castShadow = true;
+        scene.add(body);
+      });
+
+      const mapTex = createSignTexture({
+        width: 512,
+        height: 360,
+        bg: '#ffffff',
+        border: '#16a34a',
+        title: 'PLANO DE EVACUACIÓN',
+        subtitle: 'USTED ESTÁ AQUÍ · NTC 1461',
+        textColor: '#0f172a'
+      });
+      const mapBoard = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.5, 1.05),
+        new THREE.MeshBasicMaterial({ map: mapTex })
+      );
+      mapBoard.position.set(-11.2, 1.65, 6.53);
+      scene.add(mapBoard);
+    }
+
+    function buildServerRoomLOTO() {
+      const techFloor = new THREE.Mesh(
+        new THREE.BoxGeometry(8.2, 0.05, 6.2),
+        new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.4 })
+      );
+      techFloor.position.set(-8.7, 0.22, -7.7);
+      techFloor.receiveShadow = true;
+      scene.add(techFloor);
+
+      const rackMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.4, roughness: 0.5 });
+      const ledMat = new THREE.MeshBasicMaterial({ color: 0x10b981 });
+
+      for (let i = 0; i < 5; i++) {
+        const rx = -11.4 + i * 1.15;
+        const rz = -9.2;
+        const rack = new THREE.Mesh(new THREE.BoxGeometry(0.85, 2.25, 1.05), rackMat);
+        rack.position.set(rx, 1.35, rz);
+        rack.castShadow = true;
+        scene.add(rack);
+
+        const led = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.6, 0.02), ledMat);
+        led.position.set(rx + 0.3, 1.4, rz + 0.53);
+        scene.add(led);
+      }
+
+      const lotoTex = createSignTexture({
+        width: 512,
+        height: 360,
+        bg: '#fef2f2',
+        border: '#dc2626',
+        title: 'PROCEDIMIENTO LOTO',
+        subtitle: 'BLOQUEO Y ETIQUETADO OBLIGATORIO',
+        icon: '🔒',
+        textColor: '#991b1b'
+      });
+      const lotoSign = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.35, 0.95),
+        new THREE.MeshBasicMaterial({ map: lotoTex })
+      );
+      lotoSign.rotation.y = -Math.PI / 2;
+      lotoSign.position.set(-4.65, 1.75, -7.4);
+      scene.add(lotoSign);
+
+      const elecTex = createSignTexture({
+        width: 256,
+        height: 256,
+        bg: '#facc15',
+        border: '#0f172a',
+        title: 'RIESGO ELÉCTRICO',
+        icon: '⚡',
+        textColor: '#0f172a'
+      });
+      const elecSign = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.75, 0.75),
+        new THREE.MeshBasicMaterial({ map: elecTex })
+      );
+      elecSign.rotation.y = -Math.PI / 2;
+      elecSign.position.set(-4.65, 1.75, -9.2);
+      scene.add(elecSign);
+
+      const restTex = createSignTexture({
+        width: 512,
+        height: 220,
+        bg: '#ffffff',
+        border: '#dc2626',
+        title: 'SALA DE SERVIDORES',
+        subtitle: 'ACCESO RESTRINGIDO · SOLO PERSONAL TI',
+        textColor: '#0f172a'
+      });
+      const restSign = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.4, 0.6),
+        new THREE.MeshBasicMaterial({ map: restTex })
+      );
+      restSign.position.set(-6.0, 1.65, -4.48);
+      scene.add(restSign);
+
+      const raeeFloorTex = createHazardFloorTexture('ZONA ACOPIO\nRAEE');
+      const raeeZone = new THREE.Mesh(
+        new THREE.PlaneGeometry(2.1, 1.6),
+        new THREE.MeshBasicMaterial({ map: raeeFloorTex, transparent: true })
+      );
+      raeeZone.rotation.x = -Math.PI / 2;
+      raeeZone.position.set(-6.0, 0.25, -6.2);
+      scene.add(raeeZone);
+
+      const binColors = [0x334155, 0x475569];
+      binColors.forEach((col, idx) => {
+        const crate = new THREE.Mesh(
+          new THREE.BoxGeometry(0.65, 0.45, 0.55),
+          new THREE.MeshStandardMaterial({ color: col, roughness: 0.6 })
+        );
+        crate.position.set(-6.4 + idx * 0.8, 0.48, -6.2);
+        crate.castShadow = true;
+        scene.add(crate);
+      });
+    }
+
+    function buildCafeteriaAndEcoPoint() {
+      const tableMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4 });
+      const chairMat = new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.6 });
+
+      [[7.2, -7.8], [10.4, -7.8], [7.2, -5.4]].forEach(([tx, tz]) => {
+        const tabletop = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.65, 0.05, 24), tableMat);
+        tabletop.position.set(tx, 0.94, tz);
+        tabletop.castShadow = true;
+        scene.add(tabletop);
+
+        const pedestal = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.05, 0.25, 0.74, 16),
+          new THREE.MeshStandardMaterial({ color: 0x475569 })
+        );
+        pedestal.position.set(tx, 0.57, tz);
+        scene.add(pedestal);
+
+        [-0.75, 0.75].forEach((offset) => {
+          const ch = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.45, 0.38), chairMat);
+          ch.position.set(tx + offset, 0.42, tz);
+          ch.castShadow = true;
+          scene.add(ch);
+        });
+      });
+
+      const ecoGroup = new THREE.Group();
+      ecoGroup.position.set(6.4, 0.2, -3.2);
+
+      const ecoTex = createSignTexture({
+        width: 512,
+        height: 140,
+        bg: '#0f172a',
+        border: '#10b981',
+        title: 'PUNTO ECOLÓGICO',
+        subtitle: 'BLANCO · VERDE · NEGRO · RAEE',
+        textColor: '#ffffff'
+      });
+      const ecoBanner = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.9, 0.5),
+        new THREE.MeshBasicMaterial({ map: ecoTex })
+      );
+      ecoBanner.position.set(0, 1.35, 0);
+      ecoGroup.add(ecoBanner);
+
+      const bins = [
+        { color: 0xffffff, x: -0.65, w: 0.42, h: 0.78 },
+        { color: 0x16a34a, x: -0.15, w: 0.42, h: 0.78 },
+        { color: 0x1e293b, x: 0.35, w: 0.42, h: 0.78 },
+        { color: 0x94a3b8, x: 0.80, w: 0.32, h: 0.52 }
+      ];
+
+      bins.forEach((b) => {
+        const mesh = new THREE.Mesh(
+          new THREE.BoxGeometry(b.w, b.h, 0.42),
+          new THREE.MeshStandardMaterial({ color: b.color, roughness: 0.45 })
+        );
+        mesh.position.set(b.x, b.h / 2, 0);
+        mesh.castShadow = true;
+        ecoGroup.add(mesh);
+      });
+
+      scene.add(ecoGroup);
+    }
+
+    function addExtinguisherStation(x, z, rotY = 0) {
+      const group = new THREE.Group();
+      group.position.set(x, 0.2, z);
+      group.rotation.y = rotY;
+
+      const cyl = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.11, 0.11, 0.62, 16),
+        new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.3, metalness: 0.3 })
+      );
+      cyl.position.set(0, 0.85, 0.14);
+      cyl.castShadow = true;
+      group.add(cyl);
+
+      const horn = new THREE.Mesh(
+        new THREE.ConeGeometry(0.06, 0.24, 12),
+        new THREE.MeshStandardMaterial({ color: 0x0f172a })
+      );
+      horn.position.set(0.11, 0.95, 0.14);
+      group.add(horn);
+
+      const extTex = createSignTexture({
+        width: 256,
+        height: 256,
+        bg: '#dc2626',
+        border: '#ffffff',
+        title: 'EXTINTOR CO2',
+        subtitle: 'RIESGO ELÉCTRICO',
+        icon: '🧯',
+        textColor: '#ffffff'
+      });
+      const sign = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.55, 0.55),
+        new THREE.MeshBasicMaterial({ map: extTex })
+      );
+      sign.position.set(0, 1.65, 0.02);
+      group.add(sign);
+
+      const freeTex = createHazardFloorTexture('ÁREA\nLIBRE');
+      const floorPad = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.95, 0.95),
+        new THREE.MeshBasicMaterial({ map: freeTex, transparent: true })
+      );
+      floorPad.rotation.x = -Math.PI / 2;
+      floorPad.position.set(0, 0.015, 0.52);
+      group.add(floorPad);
+
+      scene.add(group);
+    }
+
+    function addFirstAidBox(x, y, z, rotY = 0) {
+      const group = new THREE.Group();
+      group.position.set(x, y, z);
+      group.rotation.y = rotY;
+
+      const box = new THREE.Mesh(
+        new THREE.BoxGeometry(0.45, 0.52, 0.18),
+        new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4 })
+      );
+      box.castShadow = true;
+      group.add(box);
+
+      const aidTex = createSignTexture({
+        width: 256,
+        height: 256,
+        bg: '#16a34a',
+        border: '#ffffff',
+        title: 'BOTIQUÍN',
+        icon: '✚',
+        textColor: '#ffffff'
+      });
+      const sign = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.42, 0.42),
+        new THREE.MeshBasicMaterial({ map: aidTex })
+      );
+      sign.position.set(0, 0, 0.095);
+      group.add(sign);
+
+      scene.add(group);
+    }
+
+    function addExitSign(x, y, z, rotY = 0) {
+      const exitTex = createSignTexture({
+        width: 512,
+        height: 180,
+        bg: '#16a34a',
+        border: '#ffffff',
+        title: 'SALIDA DE EMERGENCIA',
+        icon: '🏃➡',
+        textColor: '#ffffff'
+      });
+      const sign = new THREE.Mesh(
+        new THREE.BoxGeometry(1.4, 0.48, 0.08),
+        new THREE.MeshBasicMaterial({ map: exitTex })
+      );
+      sign.position.set(x, y, z);
+      sign.rotation.y = rotY;
+      scene.add(sign);
+    }
+
+    function buildSafetyEquipment() {
+      addExtinguisherStation(2.2, 2.5, 0);
+      addExtinguisherStation(-4.35, -5.2, Math.PI / 2);
+      addExtinguisherStation(11.6, -10.7, 0);
+      addExtinguisherStation(-5.2, 10.7, Math.PI);
+
+      addFirstAidBox(-2.2, 1.65, 2.5, 0);
+      addFirstAidBox(-8.5, 1.65, 6.53, 0);
+      addFirstAidBox(4.7, 1.65, -4.8, Math.PI / 2);
+
+      addExitSign(10.5, 2.65, -10.8, 0);
+      addExitSign(-7.0, 2.45, 10.8, Math.PI);
+      addExitSign(1.8, 2.65, -2.5, Math.PI / 2);
+    }
+
+    function buildExternalAssemblyPoint() {
+      const px = -12.5;
+      const pz = 12.2;
+
+      const circleTex = createSignTexture({
+        width: 512,
+        height: 512,
+        bg: '#16a34a',
+        border: '#ffffff',
+        title: 'PUNTO DE\nENCUENTRO',
+        icon: '👥',
+        textColor: '#ffffff'
+      });
+      const pad = new THREE.Mesh(
+        new THREE.CircleGeometry(1.85, 32),
+        new THREE.MeshBasicMaterial({ map: circleTex })
+      );
+      pad.rotation.x = -Math.PI / 2;
+      pad.position.set(px, 0.12, pz);
+      scene.add(pad);
+
+      const pole = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.05, 0.05, 2.8, 12),
+        new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.7 })
+      );
+      pole.position.set(px - 1.9, 1.5, pz);
+      pole.castShadow = true;
+      scene.add(pole);
+
+      const boardTex = createSignTexture({
+        width: 320,
+        height: 320,
+        bg: '#16a34a',
+        border: '#ffffff',
+        title: 'PUNTO DE ENCUENTRO',
+        subtitle: 'ZONA SEGURA · NTC 1461',
+        icon: '⬇👥⬇',
+        textColor: '#ffffff'
+      });
+      const board = new THREE.Mesh(
+        new THREE.BoxGeometry(0.95, 0.95, 0.06),
+        new THREE.MeshBasicMaterial({ map: boardTex })
+      );
+      board.position.set(px - 1.9, 2.65, pz);
+      board.rotation.y = Math.PI / 4;
+      scene.add(board);
+    }
+
+    const HOTSPOTS_CONFIG = [
+      {
+        label: "Ruta Evacuación",
+        badgeColor: "bg-emerald-600",
+        pos: new THREE.Vector3(0.2, 0.6, 1.5),
+        viewIndex: 4
+      },
+      {
+        label: "Puesto Ergonómico",
+        badgeColor: "bg-navy-800",
+        pos: new THREE.Vector3(-2.4, 1.6, 0.2),
+        viewIndex: 3
+      },
+      {
+        label: "Extintor CO2",
+        badgeColor: "bg-red-600",
+        pos: new THREE.Vector3(2.2, 2.1, 2.5),
+        viewIndex: 6
+      },
+      {
+        label: "Sala Racks & LOTO",
+        badgeColor: "bg-amber-600",
+        pos: new THREE.Vector3(-8.5, 2.4, -8.5),
+        viewIndex: 7
+      },
+      {
+        label: "Acopio RAEE",
+        badgeColor: "bg-slate-800",
+        pos: new THREE.Vector3(-6.0, 1.1, -6.2),
+        viewIndex: 7
+      },
+      {
+        label: "Punto Ecológico",
+        badgeColor: "bg-teal-700",
+        pos: new THREE.Vector3(6.4, 1.9, -3.2),
+        viewIndex: 8
+      },
+      {
+        label: "Salida Emergencia",
+        badgeColor: "bg-emerald-700",
+        pos: new THREE.Vector3(10.5, 3.0, -10.8),
+        viewIndex: 5
+      },
+      {
+        label: "Punto Encuentro",
+        badgeColor: "bg-green-700",
+        pos: new THREE.Vector3(-12.5, 2.2, 12.2),
+        viewIndex: 9
+      }
+    ];
+
+    function buildHotspotsUI() {
+      hotspotsLayer.innerHTML = '';
+      hotspotItems.length = 0;
+
+      HOTSPOTS_CONFIG.forEach((cfg) => {
+        const btn = document.createElement('button');
+        btn.className = `hotspot-label px-2.5 py-1 rounded-full ${cfg.badgeColor} text-white text-[11px] font-bold shadow-lg border border-white/80 flex items-center gap-1.5 cursor-pointer`;
+        btn.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span><span>${cfg.label}</span>`;
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setActiveCameraView(cfg.viewIndex, true);
+          openDrawer();
+        });
+        hotspotsLayer.appendChild(btn);
+        hotspotItems.push({ el: btn, pos: cfg.pos });
+      });
+    }
+
+    function updateHotspotsPosition() {
+      if (!hotspotsVisible) {
+        hotspotsLayer.style.display = 'none';
+        return;
+      }
+      hotspotsLayer.style.display = 'block';
+
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+
+      hotspotItems.forEach((item) => {
+        const projected = item.pos.clone().project(camera);
+        if (projected.z > 1) {
+          item.el.style.opacity = '0';
+          item.el.style.pointerEvents = 'none';
+        } else {
+          const x = (projected.x * 0.5 + 0.5) * width;
+          const y = (-(projected.y * 0.5) + 0.5) * height;
+          item.el.style.left = `${x}px`;
+          item.el.style.top = `${y}px`;
+          item.el.style.opacity = '1';
+          item.el.style.pointerEvents = 'auto';
+        }
+      });
+    }
+
+    const cameraPresetsContainer = document.getElementById('cameraPresetsContainer');
+    const activeCameraLabel = document.getElementById('activeCameraLabel');
+    const infoDrawer = document.getElementById('infoDrawer');
+    const drawerTitle = document.getElementById('drawerTitle');
+    const drawerContent = document.getElementById('drawerContent');
+
+    function buildCameraButtonsUI() {
+      cameraPresetsContainer.innerHTML = CAMERA_VIEWS.map((view, idx) => `
+        <button data-vidx="${idx}" class="cam-preset-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
+          idx === 0
+            ? 'bg-emerald-500 text-navy-950 font-extrabold shadow-sm'
+            : 'bg-white/10 hover:bg-white/20 text-slate-200'
+        }">
+          ${view.short}
+        </button>
+      `).join('');
+
+      document.querySelectorAll('.cam-preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setActiveCameraView(Number(btn.dataset.vidx), true);
+        });
+      });
+    }
+
+    function setActiveCameraView(idx, animate = true) {
+      currentViewIndex = idx;
+      const view = CAMERA_VIEWS[idx];
+
+      document.querySelectorAll('.cam-preset-btn').forEach((btn, i) => {
+        if (i === idx) {
+          btn.className = 'cam-preset-btn px-3 py-1.5 rounded-xl text-xs whitespace-nowrap transition cursor-pointer bg-emerald-500 text-navy-950 font-extrabold shadow-sm';
+        } else {
+          btn.className = 'cam-preset-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer bg-white/10 hover:bg-white/20 text-slate-200';
+        }
+      });
+
+      activeCameraLabel.textContent = view.title;
+      updateDrawerContent(view);
+
+      if (animate) {
+        camStartPos.copy(camera.position);
+        camEndPos.set(...view.pos);
+        targetStartPos.copy(controls.target);
+        targetEndPos.set(...view.target);
+        transitionProgress = 0;
+        isTransitioning = true;
+      } else {
+        camera.position.set(...view.pos);
+        controls.target.set(...view.target);
+        controls.update();
+      }
+    }
+
+    function updateDrawerContent(view) {
+      drawerTitle.textContent = view.title;
+      drawerContent.innerHTML = `
+        <div class="p-3.5 rounded-xl bg-emeraldbrand-50 border border-teal-200">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-emeraldbrand-700 block mb-1">Normatividad Aplicable</span>
+          <p class="font-bold text-navy-900">${view.norma}</p>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-navy-800 block mb-1">Descripción Técnica de la Escena</span>
+          <p class="text-slate-700">${view.details}</p>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-navy-800 block">Elementos Obligatorios Integrados (Act. 8)</span>
+          <ul class="list-disc pl-4 space-y-1 text-slate-600">
+            <li>Salidas de emergencia despejadas y señalizadas (NTC 1461).</li>
+            <li>Rutas de evacuación demarcadas en verde/amarillo.</li>
+            <li>Extintores CO2 para riesgo eléctrico con área libre.</li>
+            <li>Botiquines de primeros auxilios en columnas y muros.</li>
+            <li>Puestos de trabajo ergonómicos (doble monitor).</li>
+            <li>Sala de servidores con LOTO y zona de acopio RAEE.</li>
+            <li>Punto ecológico y Punto de Encuentro exterior.</li>
+          </ul>
+        </div>
+      `;
+    }
+
+    function openDrawer() {
+      infoDrawer.classList.remove('translate-x-[115%]');
+    }
+
+    function closeDrawer() {
+      infoDrawer.classList.add('translate-x-[115%]');
+    }
+
+    document.getElementById('toggleDrawerBtn').addEventListener('click', () => {
+      infoDrawer.classList.toggle('translate-x-[115%]');
+    });
+    document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+
+    const toggleHotspotsBtn = document.getElementById('toggleHotspotsBtn');
+    toggleHotspotsBtn.addEventListener('click', () => {
+      hotspotsVisible = !hotspotsVisible;
+      toggleHotspotsBtn.innerHTML = hotspotsVisible
+        ? '<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>Etiquetas SST: ON</span>'
+        : '<span class="w-2 h-2 rounded-full bg-slate-400"></span><span>Etiquetas SST: OFF</span>';
+    });
+
+    const toggleAutoRotateBtn = document.getElementById('toggleAutoRotateBtn');
+    toggleAutoRotateBtn.addEventListener('click', () => {
+      autoRotateEnabled = !autoRotateEnabled;
+      controls.autoRotate = autoRotateEnabled;
+      controls.autoRotateSpeed = 1.4;
+      toggleAutoRotateBtn.textContent = autoRotateEnabled ? '↻ Auto-Rotar: ON' : '↻ Auto-Rotar: OFF';
+    });
+
+    const captureRenderBtn = document.getElementById('captureRenderBtn');
+    const toastNotification = document.getElementById('toastNotification');
+
+    captureRenderBtn.addEventListener('click', () => {
+      renderer.render(scene, camera);
+      const dataURL = renderer.domElement.toDataURL('image/png');
+      const link = document.createElement('a');
+      const viewNum = String(CAMERA_VIEWS[currentViewIndex].id).padStart(2, '0');
+      link.download = `andescore-render-3d-vista-${viewNum}.png`;
+      link.href = dataURL;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      toastNotification.textContent = `Descargado: andescore-render-3d-vista-${viewNum}.png`;
+      toastNotification.classList.remove('hidden');
+      setTimeout(() => {
+        toastNotification.classList.add('hidden');
+      }, 3000);
+    });
+
+    function onWindowResize() {
+      if (!camera || !renderer) return;
+      const width = container.clientWidth || window.innerWidth;
+      const height = container.clientHeight || window.innerHeight;
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      renderer.setSize(width, height);
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      if (isTransitioning) {
+        transitionProgress += 0.035;
+        if (transitionProgress >= 1) {
+          transitionProgress = 1;
+          isTransitioning = false;
+        }
+        const t = transitionProgress < 0.5
+          ? 4 * transitionProgress * transitionProgress * transitionProgress
+          : 1 - Math.pow(-2 * transitionProgress + 2, 3) / 2;
+
+        camera.position.lerpVectors(camStartPos, camEndPos, t);
+        controls.target.lerpVectors(targetStartPos, targetEndPos, t);
+      }
+
+      controls.update();
+      updateHotspotsPosition();
+      renderer.render(scene, camera);
+    }
+
+    window.mountActividad8Visor = function () {
+      if (!act8Initialized) {
+        initScene();
+        act8Initialized = true;
+      }
+      onWindowResize();
+      if (!act8LoopRunning) {
+        act8LoopRunning = true;
+        animate();
+      }
+    };
+  })();
   </script>
 </body>
 </html>
